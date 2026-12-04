@@ -1635,6 +1635,10 @@
   .sp-result:hover { background: #1d1d1d; }
   .sp-result.in-pile { background: rgba(217, 218, 74, 0.07); }
   .sp-result-thai { color: var(--thai-gold); font-family: 'Niramit', serif; font-size: 19px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* v0.35: clicking the Thai text speaks it; the rest of the row still toggles the pile */
+  .sp-result-thai { justify-self: start; max-width: 100%; cursor: pointer; border-radius: 3px; padding: 0 3px; margin-left: -3px; transition: background 0.15s, color 0.15s; }
+  .sp-result-thai:hover { background: rgba(212, 168, 67, 0.15); }
+  .sp-result-thai.speaking { background: var(--thai-gold); color: #000; }
   .sp-result-ph { color: var(--muted); font-style: italic; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sp-result-en { color: var(--text); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sp-result-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--muted); white-space: nowrap; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; text-align: right; }
@@ -1764,7 +1768,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.34q</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.35</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -3618,11 +3622,13 @@ const phrasesData = [
   { thai: "รวมค่าน้ำไหมครับ", clusters: ["รวม", "ค่า", "น้ำ", "ไหม", "ครับ"], phonetic: "ruam khâa náam măi khráp", english: "Is water included? (e.g. in the rent)", category: "Money" },
   { thai: "เดี๋ยวผมจ่ายเอง", clusters: ["เดี๋ยว", "ผม", "จ่าย", "เอง"], phonetic: "dĭaw phŏm jàai eeŋ", english: "I'll pay for it", category: "Money" },
   { thai: "แยกจ่ายได้ไหม", clusters: ["แยก", "จ่าย", "ได้", "ไหม"], phonetic: "yɛ̂ɛk jàai dâai măi", english: "Can we split the bill?", category: "Money" },
-  // v0.34q: restaurant / paying words from the Dec 2026 tutor worksheet
+  // v0.34q/r: restaurant / paying words from the Dec 2026 tutor worksheet
   { thai: "เก็บเงินครับ", clusters: ["เก็บ", "เงิน", "ครับ"], phonetic: "gèp ŋən (khráp)", english: "Check, please.", usage: "Tutor sheet (Dec 2026). Literally \"collect the money\". Same idea as คิดตังค์ / เก็บตังค์ครับ", category: "Money", alsoCategory: "Food" },
   { thai: "เก็บตังค์ครับ", clusters: ["เก็บ", "ตังค์", "ครับ"], phonetic: "gèp dtaŋ (khráp)", english: "Check, please.", usage: "Tutor sheet (Dec 2026). ตังค์ is casual for money", category: "Money", alsoCategory: "Food" },
   { thai: "ครั้งหน้า", clusters: ["ครั้ง", "หน้า"], phonetic: "khráŋ nâa", english: "Next time", usage: "Tutor sheet (Dec 2026)", category: "Daily Life" },
   { thai: "ครั้งหน้าผมจ่ายนะ", clusters: ["ครั้ง", "หน้า", "ผม", "จ่าย", "นะ"], phonetic: "khráŋ nâa phŏm jàai ná", english: "Next time I'll pay (my turn).", usage: "Tutor sheet (Dec 2026)", category: "Money" },
+  { thai: "ไว้ครั้งหน้านะ", clusters: ["ไว้", "ครั้ง", "หน้า", "นะ"], phonetic: "wái khráŋ nâa ná", english: "Maybe next time. (a polite way to say no)", usage: "Tutor sheet (Dec 2026), extra. ไว้ = put aside, save for later, like ไว้เจอกัน", category: "Polite Speech", alsoCategory: "Conversation" },
+  { thai: "ครั้งหน้าจะมาอีก", clusters: ["ครั้ง", "หน้า", "จะ", "มา", "อีก"], phonetic: "khráŋ nâa jà maa ìik", english: "I'll come again next time. (nice to say to a restaurant owner)", usage: "Tutor sheet (Dec 2026), extra", category: "Food", alsoCategory: "Conversation" },
   { thai: "แชร์กันนะ", clusters: ["แชร์", "กัน", "นะ"], phonetic: "chɛɛ gan ná", english: "Let's share (it).", usage: "Tutor sheet (Dec 2026). แชร์ is borrowed from English \"share\"", category: "Money", alsoCategory: "Food" },
   { thai: "หารกันนะ", clusters: ["หาร", "กัน", "นะ"], phonetic: "hăan gan ná", english: "Let's split it (divide the bill).", usage: "Tutor sheet (Dec 2026). หาร = to divide (as in maths)", category: "Money" },
   { thai: "รับอะไรอีกไหม", clusters: ["รับ", "อะ", "ไร", "อีก", "ไหม"], phonetic: "ráp à-rai ìik măi", english: "Anything else?", usage: "Tutor sheet (Dec 2026). What a server asks; รับ = to take / receive", category: "Food" },
@@ -6609,7 +6615,7 @@ function renderPileUI() {
       const id = deck.idOf(p);
       const on = pileIds.includes(id);
       return '<div class="sp-result' + (on ? ' in-pile' : '') + '" data-id="' + escHtml(id) + '" onclick="togglePileCard(this.dataset.id)" title="' + (on ? 'Remove from pile' : 'Add to pile') + '">' +
-        '<span class="sp-result-thai">' + escHtml(p.thai) + '</span>' +
+        '<span class="sp-result-thai" data-say="' + escHtml(p.thai) + '" onclick="event.stopPropagation(); speakCluster(this.dataset.say, this)" title="Hear it">' + escHtml(p.thai) + '</span>' +
         '<span class="sp-result-ph">' + escHtml(p.phonetic) + '</span>' +
         '<span class="sp-result-en">' + escHtml(p.english) + '</span>' +
         '<span class="sp-result-tag">' + escHtml(speakingResultTag(p)) + '</span>' +
