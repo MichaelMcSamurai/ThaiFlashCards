@@ -296,6 +296,9 @@
   .btn-back:hover { border-color: var(--text); color: var(--text); }
 
   .deck-topbar-spacer { width: 76px; }
+  .deck-topbar-right { display: flex; gap: 10px; }
+  .btn-back.btn-romanization.on { color: var(--accent); border-color: var(--accent); }
+  .card-back #phonetic-text-speaking { margin-bottom: 22px; }
 
   /* ---------- SHARED FLASHCARD STYLES ---------- */
 
@@ -1768,7 +1771,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.35</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.36</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -1937,7 +1940,10 @@
   <div class="deck-topbar">
     <button class="btn-back" onclick="backToSpeakingSelect()">&larr; Selection</button>
     <button class="btn-back btn-direction" id="sp-direction-btn" onclick="toggleSpeakingDirection()" title="Switch which side of the card you see first (D)">Thai &rarr; English</button>
-    <button class="btn-back btn-alt-font" onclick="toggleLoopless()" title="Show the loopless letter shapes as a smaller second line">Loopless</button>
+    <div class="deck-topbar-right">
+      <button class="btn-back btn-romanization" id="sp-rom-btn" onclick="toggleSpeakingRomanization()" title="Show or hide the romanization on the front of the card (R). When hidden it moves to the back so you can check yourself.">Romanization</button>
+      <button class="btn-back btn-alt-font" onclick="toggleLoopless()" title="Show the loopless letter shapes as a smaller second line">Loopless</button>
+    </div>
   </div>
   <header>
     <div class="logo-thai">ภาษาไทย</div>
@@ -1999,6 +2005,7 @@
     <div class="kbd-hint"><kbd>N</kbd> Learning</div>
     <div class="kbd-hint"><kbd>P</kbd> Pronounce</div>
     <div class="kbd-hint"><kbd>D</kbd> Direction</div>
+    <div class="kbd-hint"><kbd>R</kbd> Romanization</div>
   </div>
 </div>
 
@@ -3907,6 +3914,12 @@ const phrasesData = [
   { thai: "กรอบ", clusters: ["กรอบ"], phonetic: "grɔ̀ɔp", english: "Crispy", category: "Food" },
   { thai: "แฉะ", clusters: ["แฉะ"], phonetic: "chɛ̀", english: "Soggy", category: "Food" },
   { thai: "แข็ง", clusters: ["แข็ง"], phonetic: "khɛ̆ŋ", english: "Hard", category: "Common Adjectives" },
+  // v0.35a: น่า + verb = "worth ___ing" (like น่ารัก)
+  { thai: "น่ากิน", clusters: ["น่า", "กิน"], phonetic: "nâa gin", english: "Appetizing, looks delicious", usage: "worth + eat (กิน). น่า = worth ___ing, like น่ารัก (lovable = cute)", category: "Common Adjectives" },
+  { thai: "น่าสนใจ", clusters: ["น่า", "สน", "ใจ"], phonetic: "nâa sŏn-jai", english: "Interesting", usage: "worth + be interested (สนใจ). น่า = worth ___ing, like น่ารัก (lovable = cute)", category: "Common Adjectives" },
+  { thai: "น่าเบื่อ", clusters: ["น่า", "เบื่อ"], phonetic: "nâa bʉ̀a", english: "Boring", usage: "worth + be bored (เบื่อ). น่า = worth ___ing, like น่ารัก (lovable = cute)", category: "Common Adjectives" },
+  { thai: "น่ากลัว", clusters: ["น่า", "กลัว"], phonetic: "nâa glua", english: "Scary", usage: "worth + fear (กลัว). น่า = worth ___ing, like น่ารัก (lovable = cute)", category: "Common Adjectives" },
+  { thai: "น่าอยู่", clusters: ["น่า", "อยู่"], phonetic: "nâa yùu", english: "Nice to live in", usage: "worth + live (อยู่). Good for condo hunting. น่า = worth ___ing, like น่ารัก (lovable = cute)", category: "Common Adjectives" },
   { thai: "ปั่นจักรยาน", clusters: ["ปั่น", "จัก", "รยาน"], phonetic: "bpàn jàk-grà-yaan", english: "Cycling", category: "Exercise" },
   { thai: "เดินเร็ว", clusters: ["เดิน", "เร็ว"], phonetic: "dəən rew", english: "Power walking", category: "Exercise" },
   { thai: "ยกเวท", clusters: ["ยก", "เวท"], phonetic: "yók-wêet", english: "Weightlifting", category: "Exercise" },
@@ -6033,6 +6046,15 @@ function applyLooplessSetting() {
 const SP_DIRECTION_KEY = 'thai-study-speaking-direction';
 let speakingEnFirst = false;
 try { speakingEnFirst = localStorage.getItem(SP_DIRECTION_KEY) === 'en'; } catch (e) {}
+const SP_ROM_KEY = 'thai-study-speaking-romanization';
+let speakingShowRom = true;
+try { speakingShowRom = localStorage.getItem(SP_ROM_KEY) !== 'off'; } catch (e) {}
+
+function toggleSpeakingRomanization() {
+  speakingShowRom = !speakingShowRom;
+  try { localStorage.setItem(SP_ROM_KEY, speakingShowRom ? 'on' : 'off'); } catch (e) {}
+  applySpeakingDirection();
+}
 
 function applySpeakingDirection() {
   const scene = document.getElementById('card-scene-speaking');
@@ -6045,9 +6067,15 @@ function applySpeakingDirection() {
   const [first, second] = speakingEnFirst ? [enParts, thaiParts] : [thaiParts, enParts];
   first.forEach(el => el && front.appendChild(el));
   second.forEach(el => el && back.appendChild(el));
+  // v0.36: romanization off = read the Thai on its own. The romanization moves to
+  // the top of the back so you can check your reading after flipping.
+  const rom = document.getElementById('phonetic-text-speaking');
+  if (rom && !speakingEnFirst && !speakingShowRom) back.insertBefore(rom, document.getElementById('sp-label-english'));
   if (usage) back.appendChild(usage);  // the usage note can give the answer away, so it always stays on the back
   const btn = document.getElementById('sp-direction-btn');
   if (btn) { btn.innerHTML = speakingEnFirst ? 'English &rarr; Thai' : 'Thai &rarr; English'; btn.classList.toggle('on', speakingEnFirst); }
+  const romBtn = document.getElementById('sp-rom-btn');
+  if (romBtn) romBtn.classList.toggle('on', speakingShowRom);
 }
 
 function toggleSpeakingDirection() {
@@ -7354,6 +7382,7 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'n' || e.key === 'N') && deck.isFlipped) markCard(currentDeck, false);
   if (e.key === 'p' || e.key === 'P') pronounce(currentDeck);
   if ((e.key === 'd' || e.key === 'D') && currentDeck === 'speaking') toggleSpeakingDirection();
+  if ((e.key === 'r' || e.key === 'R') && currentDeck === 'speaking') toggleSpeakingRomanization();
   if (e.key === 'Escape') { if (currentDeck === 'reading') backToReadingSelect(); else goHome(); }
 });
 
