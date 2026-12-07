@@ -1762,6 +1762,95 @@
   .study-x:hover { color: var(--danger); }
   .study-empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
   .study-toast { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--success); letter-spacing: 1px; margin-right: auto; align-self: center; }
+
+  /* ============ QUIZMEISTER 555 (v0.37) ============ */
+  .qz-seg { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 10px; }
+  .qz-group { margin: 18px 0 6px; }
+  .qz-group-title { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 10px; }
+  .qz-group-title button { background: none; border: none; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; margin-left: 8px; padding: 0; }
+  .qz-group-title button:hover { color: var(--text); }
+  .qz-chip { text-transform: none; letter-spacing: 0.5px; padding: 6px 12px; }
+  .qz-chip .qz-chip-n { opacity: 0.55; margin-left: 6px; font-size: 10px; }
+  .qz-chip.active .qz-chip-n { opacity: 0.7; }
+  .qz-chip.disabled { opacity: 0.3; pointer-events: none; }
+  .qz-best-note { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--thai-gold); margin: -18px 0 22px; min-height: 14px; }
+  .qz-start-wrap { text-align: center; margin-bottom: 30px; }
+  .qz-start-wrap .btn-start:disabled { opacity: 0.35; cursor: default; }
+
+  .qz-top-count { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--muted); }
+  .qz-top-count b { color: var(--accent); font-weight: 500; }
+  .qz-card { position: relative; max-width: 620px; padding: 22px 22px 24px; transition: box-shadow 0.2s, border-color 0.2s; }
+  .qz-card.flash-ok { border-color: var(--success); box-shadow: 0 0 0 3px rgba(76,175,80,0.25); }
+  .qz-prompt { margin: 10px 0 18px; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .qz-p-thai { font-family: 'Niramit', serif; font-weight: 300; font-size: clamp(44px, 9vw, 72px); line-height: 1.3; color: var(--thai-gold); }
+  .qz-p-thai.long { font-size: clamp(30px, 6vw, 44px); }
+  .qz-p-glyph { font-family: 'Niramit', serif; font-weight: 300; font-size: clamp(100px, 20vw, 140px); line-height: 1.2; color: var(--thai-gold); }
+  .qz-p-alt { font-family: 'Noto Sans Thai', sans-serif; font-size: 22px; color: var(--thai-gold); opacity: 0.6; }
+  .qz-p-rom { font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: var(--muted); }
+  .qz-p-en { font-family: 'Libre Baskerville', serif; font-size: clamp(24px, 5vw, 34px); color: var(--text); line-height: 1.3; }
+  .qz-p-en.long { font-size: clamp(18px, 3.6vw, 24px); }
+  .qz-p-sub { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); }
+  .qz-play { margin-top: 6px; background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 5px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; cursor: pointer; }
+  .qz-play:hover { border-color: var(--accent); color: var(--accent); }
+  .qz-play[hidden] { display: none; }
+
+  .qz-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 580px; margin: 0 auto; }
+  .qz-choices.glyphs { grid-template-columns: repeat(4, 1fr); }
+  .qz-choice { position: relative; justify-content: center; min-height: 78px; padding: 14px 12px; }
+  .qz-choice .qz-key { position: absolute; top: 6px; left: 9px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); opacity: 0.6; }
+  .qz-c-en { font-family: 'Libre Baskerville', serif; font-size: 17px; line-height: 1.35; color: var(--text); }
+  .qz-c-thai { font-family: 'Niramit', serif; font-weight: 300; font-size: 32px; line-height: 1.3; color: var(--text); }
+  .qz-c-thai.long { font-size: 22px; }
+  .qz-c-rom { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .qz-c-glyph { font-family: 'Niramit', serif; font-weight: 300; font-size: 56px; line-height: 1.2; color: var(--text); }
+  .qz-c-name { font-family: 'IBM Plex Mono', monospace; font-size: 17px; color: var(--text); }
+  .qz-c-sound { font-family: 'IBM Plex Mono', monospace; font-size: 28px; color: var(--text); }
+  .la-choice.correct .qz-c-en, .la-choice.correct .qz-c-thai, .la-choice.correct .qz-c-glyph, .la-choice.correct .qz-c-name, .la-choice.correct .qz-c-sound { color: var(--success); }
+  .qz-choices.answered .la-choice { cursor: pointer; }
+
+  .qz-reveal { margin-top: 18px; min-height: 64px; }
+  .qz-reveal.hidden { visibility: hidden; }
+  .qz-rv-word { cursor: pointer; display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; }
+  .qz-rv-thai { font-family: 'Niramit', serif; font-size: 30px; color: var(--accent); }
+  .qz-rv-rom { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--muted); }
+  .qz-rv-en { font-family: 'Libre Baskerville', serif; font-size: 16px; color: var(--text); }
+  .qz-rv-note { margin-top: 8px; font-size: 14px; color: var(--thai-gold); }
+  .qz-next-wrap { text-align: center; margin-top: 18px; min-height: 46px; }
+  .qz-next-wrap .btn[hidden] { display: none; }
+
+  /* results */
+  .qz-results { text-align: center; }
+  .qz-results[hidden] { display: none; }
+  .qz-score-pct { font-family: 'Libre Baskerville', serif; font-weight: 700; font-size: clamp(72px, 16vw, 120px); color: var(--accent); line-height: 1; margin-top: 10px; }
+  .qz-score-frac { font-family: 'IBM Plex Mono', monospace; font-size: 18px; letter-spacing: 2px; color: var(--text); margin-top: 10px; }
+  .qz-score-line { font-size: 17px; color: var(--thai-gold); margin-top: 14px; }
+  .qz-score-best { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--muted); margin-top: 8px; text-transform: uppercase; }
+  .qz-score-best.new { color: var(--accent); }
+  .qz-missed { max-width: 560px; margin: 26px auto 0; text-align: left; }
+  .qz-missed-title { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; text-align: center; }
+  .qz-missed-row { display: flex; align-items: baseline; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .qz-missed-row:hover { background: var(--surface); }
+  .qz-missed-row .qz-m-thai { font-family: 'Niramit', serif; font-size: 22px; color: var(--thai-gold); min-width: 90px; }
+  .qz-missed-row .qz-m-rom { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .qz-missed-row .qz-m-en { color: var(--text); font-size: 14px; margin-left: auto; text-align: right; }
+  .qz-results-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
+  .qz-results-note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--success); margin-top: 10px; min-height: 14px; letter-spacing: 1px; }
+
+  /* the wrong-answer monster + speech balloon */
+  .qz-monster { position: fixed; right: 28px; bottom: 0; width: 230px; z-index: 60; pointer-events: none; transform: translateY(115%); transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); }
+  .qz-monster.show { transform: translateY(0); }
+  .qz-monster.show .qz-monster-body { animation: qz-wiggle 0.9s ease-in-out 0.3s 2; }
+  .qz-monster-body { position: relative; z-index: 1; transform-origin: 50% 100%; }
+  .qz-monster img { display: block; width: 100%; max-height: 270px; object-fit: contain; object-position: bottom; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.6)); }
+  .qz-monster-glyph { display: none; font-family: 'Niramit', serif; font-size: 170px; line-height: 1.1; color: var(--thai-gold); text-align: center; }
+  .qz-monster.noimg img { display: none; }
+  .qz-monster.noimg .qz-monster-glyph { display: block; }
+  .qz-balloon { position: absolute; bottom: calc(100% - 26px); right: 62%; width: max-content; max-width: 260px; background: #f7f7f2; color: #111; border-radius: 18px; padding: 12px 16px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 16px; line-height: 1.35; text-align: center; box-shadow: 0 6px 20px rgba(0,0,0,0.5); z-index: 2; transform: scale(0); transform-origin: 85% 100%; transition: transform 0.25s cubic-bezier(.34,1.56,.64,1) 0s; }
+  .qz-balloon::after { content: ''; position: absolute; bottom: -12px; right: 22px; border-width: 14px 0 0 16px; border-style: solid; border-color: #f7f7f2 transparent transparent transparent; transform: skewX(-20deg); }
+  .qz-balloon .th-loop { color: #000; }
+  .qz-monster.show .qz-balloon { transform: scale(1); transition-delay: 0.28s; }
+  @keyframes qz-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+  @media (max-width: 900px) { .qz-monster { width: 150px; right: 12px; } .qz-balloon { font-size: 13px; max-width: 190px; } }
 </style>
 </head>
 <body>
@@ -1771,7 +1860,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.36</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.37</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -1827,6 +1916,18 @@
         <div class="deck-progress-row">
           <div class="deck-progress-track"><div class="deck-progress-fill" id="home-progress-tones"></div></div>
           <div class="deck-progress-label" id="home-progress-label-tones"><b>0</b> letters sorted</div>
+        </div>
+      </div>
+      <div class="deck-card" onclick="enterDeck('quiz')">
+        <div class="deck-card-top">
+          <div class="deck-thai-label">แบบทดสอบ</div>
+          <div class="deck-count-tag">4 choices</div>
+        </div>
+        <div class="deck-title">Quizmeister <span>555</span></div>
+        <div class="deck-desc">Multiple-choice quizzes on any topic, class, set or vowel combo &mdash; pick one of four</div>
+        <div class="deck-progress-row">
+          <div class="deck-progress-track"><div class="deck-progress-fill" id="home-progress-quiz"></div></div>
+          <div class="deck-progress-label" id="home-progress-label-quiz">No quizzes yet</div>
         </div>
       </div>
     </div>
@@ -2180,6 +2281,85 @@
     <div class="kbd-hint"><kbd>Y</kbd> Got it</div>
     <div class="kbd-hint"><kbd>N</kbd> Learning</div>
     <div class="kbd-hint"><kbd>P</kbd> Pronounce</div>
+  </div>
+</div>
+
+<!-- ============ QUIZMEISTER 555: SETUP (v0.37) ============ -->
+<div class="container view" id="view-quiz-select">
+  <div class="deck-topbar">
+    <button class="btn-back" onclick="goHome()">&larr; Decks</button>
+    <div class="deck-topbar-spacer"></div>
+  </div>
+  <header>
+    <div class="logo-thai">แบบทดสอบ</div>
+    <h1>Quizmeister <span>555</span></h1>
+    <p class="subtitle">PICK A TOPIC, PICK A LENGTH, PICK ONE OF FOUR</p>
+  </header>
+
+  <h2 class="select-section-title">Quiz me on</h2>
+  <div class="qz-seg" id="qz-source"></div>
+  <div id="qz-groups"></div>
+
+  <h2 class="select-section-title">Questions</h2>
+  <div class="qz-seg" id="qz-direction"></div>
+  <div class="qz-seg" id="qz-rom"></div>
+
+  <h2 class="select-section-title">How many</h2>
+  <div class="qz-seg" id="qz-count"></div>
+
+  <div class="select-total-label" id="qz-total">0 selected</div>
+  <div class="qz-best-note" id="qz-best-note"></div>
+  <div class="qz-start-wrap"><button class="btn-start" id="qz-start-btn" onclick="qzStart()">Start quiz</button></div>
+</div>
+
+<!-- ============ QUIZMEISTER 555: QUIZ + RESULTS ============ -->
+<div class="container view" id="view-quiz">
+  <div class="deck-topbar">
+    <button class="btn-back" onclick="qzBackToSetup()">&larr; Setup</button>
+    <div class="deck-topbar-spacer"></div>
+    <div class="qz-top-count" id="qz-top-count"></div>
+  </div>
+  <header>
+    <div class="logo-thai">แบบทดสอบ</div>
+    <h1>Quizmeister <span>555</span></h1>
+  </header>
+
+  <div id="qz-play-area">
+    <div class="progress-bar-wrap">
+      <div class="progress-track"><div class="progress-fill" id="qz-progress-fill"></div></div>
+      <div class="progress-label" id="qz-progress-label">1 / 10</div>
+    </div>
+    <div class="la-card qz-card" id="qz-card">
+      <div class="la-prompt" id="qz-prompt-label">What does this mean?</div>
+      <div class="qz-prompt" id="qz-prompt"></div>
+      <div class="qz-choices" id="qz-choices"></div>
+      <div class="qz-reveal hidden" id="qz-reveal"></div>
+    </div>
+    <div class="qz-next-wrap"><button class="btn primary" id="qz-next-btn" onclick="qzNext()" hidden>NEXT &rarr;</button></div>
+    <div class="kbd-hints">
+      <div class="kbd-hint"><kbd>1</kbd>&ndash;<kbd>4</kbd> Choose</div>
+      <div class="kbd-hint"><kbd>Enter</kbd> Next</div>
+      <div class="kbd-hint"><kbd>P</kbd> Play</div>
+      <div class="kbd-hint"><kbd>Esc</kbd> Setup</div>
+    </div>
+  </div>
+
+  <div class="qz-results" id="qz-results" hidden>
+    <div class="qz-score-pct" id="qz-score-pct">0%</div>
+    <div class="qz-score-frac" id="qz-score-frac">0 / 0 correct</div>
+    <div class="qz-score-line" id="qz-score-line"></div>
+    <div class="qz-score-best" id="qz-score-best"></div>
+    <div class="qz-results-actions" id="qz-results-actions"></div>
+    <div class="qz-results-note" id="qz-results-note"></div>
+    <div class="qz-missed" id="qz-missed"></div>
+  </div>
+
+  <div class="qz-monster" id="qz-monster" aria-hidden="true">
+    <div class="qz-balloon" id="qz-balloon"></div>
+    <div class="qz-monster-body">
+      <img id="qz-monster-img" alt="">
+      <div class="qz-monster-glyph" id="qz-monster-glyph"></div>
+    </div>
   </div>
 </div>
 
@@ -6233,6 +6413,11 @@ function enterDeck(deckId) {
     vcEnter();
     return;
   }
+
+  if (deckId === 'quiz') {
+    qzEnter();
+    return;
+  }
 }
 
 // ============================================================
@@ -6275,6 +6460,7 @@ function renderHomeStats() {
   if (typeof laRenderHome === 'function') laRenderHome();
   if (typeof csRenderHome === 'function') csRenderHome();
   if (typeof vcRenderHome === 'function') vcRenderHome();
+  if (typeof qzRenderHome === 'function') qzRenderHome();
 
 }
 
@@ -7347,7 +7533,7 @@ if (window.speechSynthesis) {
 document.addEventListener('keydown', e => {
   if (e === navEvt) return;  // this keypress already moved to another screen
   if (!currentDeck) return;
-  if (['lookalikes', 'combos', 'classes', 'tones', 'readinghub'].includes(currentDeck)) return; // own key handlers (LOOKALIKES / VOWEL COMBOS sections)
+  if (['lookalikes', 'combos', 'classes', 'tones', 'readinghub', 'quiz', 'quiz-select'].includes(currentDeck)) return; // own key handlers (LOOKALIKES / VOWEL COMBOS sections)
   if (currentDeck === 'speaking-select') {
     if (e.target && e.target.id === 'sp-search-input') {
       if (e.key === 'Escape') { e.preventDefault(); clearSpeakingSearch(); e.target.blur(); }
@@ -9120,6 +9306,7 @@ const STUDY_AREAS = {
   'view-speaking': 'Speaking', 'view-speaking-select': 'Speaking',
   'view-reading': 'Reading & Writing', 'view-reading-select': 'Reading & Writing',
   'view-lookalikes': 'Lookalikes', 'view-combos': 'Vowel Combos', 'view-classes': 'Tones: Class Sorter', 'view-tones': 'Tones', 'view-readinghub': 'Reading',
+  'view-quiz': 'Quizmeister', 'view-quiz-select': 'Quizmeister',
   'view-wordgame': 'Word Catch', 'view-home': 'Home screen'
 };
 
@@ -9455,6 +9642,607 @@ function studyInit() {
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', studyInit);
 else studyInit();
+
+// ============================================================
+// QUIZMEISTER 555 (v0.37): multiple-choice quizzes built from the other
+// decks. Pick a source (Thai Speaking topics / classes / saved sets, Vowel
+// Combos patterns, or Consonants), a direction and a length; every question
+// has 4 answers. Decoys come from your own selection first so they're
+// plausible, then widen out. A wrong answer brings up a Thai Monster with
+// a snarky line in a speech balloon.
+// ============================================================
+
+// Snarky wrong-answer lines. Thai inside a line is shown in the looped font.
+// Edit freely: one line per entry. They're shuffled and won't repeat until
+// every line has had its turn.
+const QZ_SNARK = [
+  'Y U So โง่?',
+  '555 ไม่ใช่!',
+  'จริงเหรอ? Really?',
+  'โอ๊ย! My ears!',
+  'เกือบแล้ว... not really.',
+  'ใจเย็นๆ. Try again.',
+  'Even ฃ knows that one, and ฃ is retired.',
+  'I’m telling your tutor.',
+];
+
+// Thai Monsters art lives on the game's site, so new monsters show up here automatically.
+const QZ_MONSTER_BASE = 'https://monsters.travelaroi.com/monsters/';
+const QZ_MONSTER_IDS = {
+  'ก': 'gaaw_gai', 'ข': 'khaaw_khai', 'ฃ': 'khaaw_khuuat', 'ค': 'khaaw_khwaai', 'ฅ': 'khaaw_khon', 'ฆ': 'khaaw_ra_khang',
+  'ง': 'ngaaw_nguu', 'จ': 'jaaw_jaan', 'ฉ': 'chaaw_ching', 'ช': 'chaaw_chaang', 'ซ': 'saaw_soo', 'ฌ': 'chaaw_chooe',
+  'ญ': 'yaaw_ying', 'ฎ': 'daaw_cha_daa', 'ฏ': 'dtaaw_bpa_dtak', 'ฐ': 'thaaw_thaan', 'ฑ': 'thaaw_mon_thoo', 'ฒ': 'thaaw_phuu_thao',
+  'ณ': 'naaw_naen', 'ด': 'daaw_dek', 'ต': 'dtaaw_dtao', 'ถ': 'thaaw_thung', 'ท': 'thaaw_tha_haan', 'ธ': 'thaaw_thong',
+  'น': 'naaw_nuu', 'บ': 'baaw_bai_mai', 'ป': 'bpaaw_bplaa', 'ผ': 'phaaw_phueng', 'ฝ': 'faaw_faa', 'พ': 'phaaw_phaan',
+  'ฟ': 'faaw_fan', 'ภ': 'phaaw_sam_phao', 'ม': 'maaw_maa', 'ย': 'yaaw_yak', 'ร': 'raaw_ruuea', 'ล': 'laaw_ling',
+  'ว': 'waaw_waaen', 'ศ': 'saaw_saa_laa', 'ษ': 'saaw_ruue_sii', 'ส': 'saaw_suea', 'ห': 'haaw_hiip', 'ฬ': 'laaw_ju_laa',
+  'อ': 'aaw_aang', 'ฮ': 'haaw_nok_huuk',
+};
+
+const QZ_SETUP_KEY = 'thai-quiz-setup-v1';
+const QZ_BEST_KEY = 'thai-quiz-best-v1';
+const QZ_META_KEY = 'thai-quiz-meta-v1';
+const QZ_SOURCES = [
+  { id: 'speaking', label: 'Thai Speaking' },
+  { id: 'combos', label: 'Vowel Combos' },
+  { id: 'consonants', label: 'Consonants' },
+];
+const QZ_DIRECTIONS = {
+  speaking: [{ id: 'th-en', label: 'Thai → English' }, { id: 'en-th', label: 'English → Thai' }],
+  combos: [{ id: 'word-sound', label: 'Word → vowel sound' }],
+  consonants: [{ id: 'glyph-name', label: 'Letter → name' }, { id: 'name-glyph', label: 'Name → letter' }],
+};
+const QZ_COUNTS = ['5', '10', '20', 'all'];
+
+let qzSetup = {
+  source: 'speaking',
+  sel: { speaking: ['cat:Basic Travel'], combos: vcPatterns.map(p => 'vc:' + p.id), consonants: ['cc:High', 'cc:Mid', 'cc:Low'] },
+  dir: { speaking: 'th-en', combos: 'word-sound', consonants: 'glyph-name' },
+  rom: true,
+  count: '10',
+};
+try {
+  const s = JSON.parse(localStorage.getItem(QZ_SETUP_KEY) || 'null');
+  if (s && typeof s === 'object') {
+    if (QZ_SOURCES.some(x => x.id === s.source)) qzSetup.source = s.source;
+    if (s.sel) for (const k of Object.keys(qzSetup.sel)) if (Array.isArray(s.sel[k])) qzSetup.sel[k] = s.sel[k];
+    if (s.dir) for (const k of Object.keys(qzSetup.dir)) if (QZ_DIRECTIONS[k].some(d => d.id === s.dir[k])) qzSetup.dir[k] = s.dir[k];
+    if (typeof s.rom === 'boolean') qzSetup.rom = s.rom;
+    if (QZ_COUNTS.includes(s.count)) qzSetup.count = s.count;
+  }
+} catch (e) {}
+let qzBest = {};
+try { qzBest = JSON.parse(localStorage.getItem(QZ_BEST_KEY) || '{}') || {}; } catch (e) { qzBest = {}; }
+let qzMeta = { taken: 0, last: null };
+try { qzMeta = Object.assign(qzMeta, JSON.parse(localStorage.getItem(QZ_META_KEY) || '{}') || {}); } catch (e) {}
+
+function qzSaveSetup() { try { localStorage.setItem(QZ_SETUP_KEY, JSON.stringify(qzSetup)); } catch (e) {} }
+function qzSaveScores() {
+  try { localStorage.setItem(QZ_BEST_KEY, JSON.stringify(qzBest)); localStorage.setItem(QZ_META_KEY, JSON.stringify(qzMeta)); } catch (e) {}
+}
+
+function qzShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+// ---------- what each chip adds up to ----------
+const qzSpeakingId = p => decks.speaking.idOf(p);
+function qzItemCats(p) { return [p.category].concat(p.alsoCategory || []).filter(Boolean); }
+function qzItemClassKeys(p) { return p._kind === 'vocab' ? vocabClassKeys(p) : (p.cls ? [classKey(p.level, p.cls)] : []); }
+const qzSpeakingAll = speakingData.filter(p => p.thai && p.english);
+
+function qzClassNames(level) {
+  const set = new Set();
+  qzSpeakingAll.forEach(p => qzItemClassKeys(p).forEach(k => { const [lv, c] = k.split('::'); if (lv === level) set.add(c); }));
+  return [...set].sort((a, b) => (parseInt(a.replace(/\D/g, ''), 10) || 0) - (parseInt(b.replace(/\D/g, ''), 10) || 0));
+}
+
+function qzItemsForKey(key) {
+  if (key === 'pile') return pileCards();
+  if (key.startsWith('set:')) { const s = findSet(key.slice(4)); return s ? setCards(s) : []; }
+  if (key.startsWith('cat:')) { const c = key.slice(4); return qzSpeakingAll.filter(p => qzItemCats(p).includes(c)); }
+  if (key.startsWith('cls:')) { const k = key.slice(4); return qzSpeakingAll.filter(p => qzItemClassKeys(p).includes(k)); }
+  if (key.startsWith('vc:')) { const t = key.slice(3); return vcItems.filter(it => it.tags.includes(t)); }
+  if (key.startsWith('cc:')) { const c = key.slice(3); return consonantsData.filter(l => l.cls === c); }
+  return [];
+}
+
+function qzItemId(source, it) {
+  if (source === 'speaking') return qzSpeakingId(it);
+  if (source === 'combos') return it.w;
+  return it.thai;
+}
+
+function qzPool(source, keys) {
+  const out = new Map();
+  keys.forEach(k => qzItemsForKey(k).forEach(it => { if (source !== 'speaking' || (it.thai && it.english)) out.set(qzItemId(source, it), it); }));
+  return [...out.values()];
+}
+
+// ---------- setup screen ----------
+function qzChip(key, label, n, thaiLabel) {
+  const on = qzSetup.sel[qzSetup.source].includes(key);
+  return '<button class="cat-btn qz-chip' + (on ? ' active' : '') + (n ? '' : ' disabled') + '" data-key="' + escHtml(key) + '" onclick="qzToggleChip(this.dataset.key)">' +
+    (thaiLabel ? thLoop(escHtml(label)) : escHtml(label)) + '<span class="qz-chip-n">' + n + '</span></button>';
+}
+
+function qzGroup(title, keys, chipsHtml) {
+  return '<div class="qz-group"><div class="qz-group-title">' + title +
+    '<button data-keys="' + escHtml(JSON.stringify(keys)) + '" onclick="qzGroupToggle(this.dataset.keys)">all / none</button></div>' +
+    '<div class="qz-seg">' + chipsHtml + '</div></div>';
+}
+
+function qzRenderSetup() {
+  const src = qzSetup.source;
+  // drop keys that no longer exist (a deleted set, an emptied pile)
+  if (src === 'speaking') qzSetup.sel.speaking = qzSetup.sel.speaking.filter(k => qzItemsForKey(k).length);
+
+  document.getElementById('qz-source').innerHTML = QZ_SOURCES.map(s =>
+    '<button class="cat-btn' + (s.id === src ? ' active' : '') + '" onclick="qzSetSource(\'' + s.id + '\')">' + s.label + '</button>').join('');
+
+  let html = '';
+  if (src === 'speaking') {
+    const mine = [];
+    if (pileCards().length) mine.push(['pile', 'Study pile']);
+    savedSets.forEach(s => mine.push(['set:' + s.name, s.name]));
+    if (mine.length) html += qzGroup('My sets', mine.map(m => m[0]), mine.map(m => qzChip(m[0], m[1], qzItemsForKey(m[0]).length, true)).join(''));
+    const cats = phraseCategoryNames.map(c => ['cat:' + c, c]).filter(c => qzItemsForKey(c[0]).length);
+    html += qzGroup('Topics', cats.map(c => c[0]), cats.map(c => qzChip(c[0], c[1], qzItemsForKey(c[0]).length, true)).join(''));
+    ['S1', 'S2'].forEach(lv => {
+      const names = qzClassNames(lv);
+      if (!names.length) return;
+      const keys = names.map(c => 'cls:' + classKey(lv, c));
+      html += qzGroup('Speaking ' + lv.slice(1) + ' classes', keys, names.map((c, i) => qzChip(keys[i], c, qzItemsForKey(keys[i]).length)).join(''));
+    });
+  } else if (src === 'combos') {
+    const keys = vcPatterns.map(p => 'vc:' + p.id);
+    html += qzGroup('Patterns', keys, vcPatterns.map((p, i) => qzChip(keys[i], p.label, qzItemsForKey(keys[i]).length, true)).join(''));
+  } else {
+    const keys = ['cc:High', 'cc:Mid', 'cc:Low'];
+    html += qzGroup('Consonant class', keys, keys.map(k => qzChip(k, k.slice(3) + ' class', qzItemsForKey(k).length)).join(''));
+  }
+  document.getElementById('qz-groups').innerHTML = html;
+
+  document.getElementById('qz-direction').innerHTML = QZ_DIRECTIONS[src].map(d =>
+    '<button class="cat-btn' + (qzSetup.dir[src] === d.id ? ' active' : '') + '" onclick="qzSetDir(\'' + d.id + '\')">' + d.label + '</button>').join('');
+  document.getElementById('qz-rom').innerHTML = src === 'speaking'
+    ? '<button class="cat-btn' + (qzSetup.rom ? ' active' : '') + '" onclick="qzSetRom(true)">Romanization on</button>' +
+      '<button class="cat-btn' + (!qzSetup.rom ? ' active' : '') + '" onclick="qzSetRom(false)">Thai script only</button>'
+    : '';
+
+  const pool = qzPool(src, qzSetup.sel[src]);
+  const n = pool.length;
+  document.getElementById('qz-count').innerHTML = QZ_COUNTS.map(c =>
+    '<button class="cat-btn' + (qzSetup.count === c ? ' active' : '') + '" onclick="qzSetCount(\'' + c + '\')">' + (c === 'all' ? 'All (' + n + ')' : c) + '</button>').join('');
+  const q = qzQuestionCount(n);
+  const unit = src === 'consonants' ? 'letters' : src === 'combos' ? 'words' : 'cards';
+  document.getElementById('qz-total').textContent = n
+    ? n + ' ' + unit + ' selected · ' + q + (q === 1 ? ' question' : ' questions')
+    : 'Pick at least one ' + (src === 'speaking' ? 'topic, class or set' : src === 'combos' ? 'pattern' : 'class');
+  const best = qzBest[qzBestKey()];
+  document.getElementById('qz-best-note').textContent = best != null && n ? 'Best for this selection: ' + best + '%' : '';
+  document.getElementById('qz-start-btn').disabled = !n;
+}
+
+function qzQuestionCount(n) { return qzSetup.count === 'all' ? n : Math.min(n, parseInt(qzSetup.count, 10)); }
+function qzBestKey() {
+  const src = qzSetup.source;
+  return src + '|' + qzSetup.dir[src] + '|' + qzSetup.sel[src].slice().sort().join(',');
+}
+
+function qzSetSource(id) { qzSetup.source = id; qzSaveSetup(); qzRenderSetup(); }
+function qzSetDir(id) { qzSetup.dir[qzSetup.source] = id; qzSaveSetup(); qzRenderSetup(); }
+function qzSetRom(on) { qzSetup.rom = on; qzSaveSetup(); qzRenderSetup(); }
+function qzSetCount(c) { qzSetup.count = c; qzSaveSetup(); qzRenderSetup(); }
+function qzToggleChip(key) {
+  const sel = qzSetup.sel[qzSetup.source];
+  const i = sel.indexOf(key);
+  if (i >= 0) sel.splice(i, 1); else sel.push(key);
+  qzSaveSetup(); qzRenderSetup();
+}
+function qzGroupToggle(keysJson) {
+  let keys = [];
+  try { keys = JSON.parse(keysJson); } catch (e) { return; }
+  const src = qzSetup.source;
+  const allOn = keys.every(k => qzSetup.sel[src].includes(k));
+  if (allOn) qzSetup.sel[src] = qzSetup.sel[src].filter(k => !keys.includes(k));
+  else keys.forEach(k => { if (!qzSetup.sel[src].includes(k)) qzSetup.sel[src].push(k); });
+  qzSaveSetup(); qzRenderSetup();
+}
+
+function qzEnter() {
+  currentDeck = 'quiz-select';
+  qzHideMonster();
+  qzRenderSetup();
+  showView('view-quiz-select');
+  window.scrollTo(0, 0);
+}
+
+function qzRenderHome() {
+  try { qzRenderHomeInner(); } catch (e) {}
+}
+function qzRenderHomeInner() {
+  const fill = document.getElementById('home-progress-quiz');
+  const lbl = document.getElementById('home-progress-label-quiz');
+  if (!lbl) return;
+  if (!qzMeta.taken) { lbl.textContent = 'No quizzes yet'; if (fill) fill.style.width = '0%'; return; }
+  if (fill) fill.style.width = (qzMeta.last || 0) + '%';
+  lbl.innerHTML = 'Last <b>' + qzMeta.last + '%</b> · ' + qzMeta.taken + (qzMeta.taken === 1 ? ' quiz' : ' quizzes');
+}
+
+// ---------- building questions + decoys ----------
+let qz = null;  // { source, dir, rom, pool, items, i, results:[{item, ok}], q, autoTimer, bestKey, retry }
+
+function qzWords(s) { return String(s || '').trim().split(/\s+/).length; }
+function qzEnParts(p) { return String(p.english || '').split(/[\/,;()]|\bor\b/i).map(searchFold).filter(s => s.length > 1); }
+function qzThaiKey(t) { return String(t || '').replace(/[\s\/.,!?()\-]+/g, ''); }
+
+// would `b` also be a right answer (or look identical) for `a`?
+function qzClash(a, b, dir) {
+  if (a === b) return true;
+  if (qzThaiKey(a.thai) === qzThaiKey(b.thai)) return true;
+  if (searchFold(a.english) === searchFold(b.english)) return true;
+  const ea = qzEnParts(a), eb = qzEnParts(b);
+  if (ea.some(x => eb.includes(x))) return true;
+  if (dir === 'en-th' && a.phonetic && searchFold(a.phonetic) === searchFold(b.phonetic)) return true;
+  return false;
+}
+
+function qzSpeakingDecoys(item, pool, dir) {
+  // Score every candidate: answers about the same length as the right one
+  // (so it doesn't stand out), from your own selection first, then the same
+  // topic, then the whole deck. A little randomness keeps decoys varied.
+  const len = p => qzWords(p.english);
+  const target = len(item);
+  const cats = qzItemCats(item);
+  const tierOf = new Map();
+  const tiers = [
+    pool.filter(p => p._kind === item._kind),
+    pool,
+    qzSpeakingAll.filter(p => p._kind === item._kind && qzItemCats(p).some(c => cats.includes(c))),
+    qzSpeakingAll.filter(p => p._kind === item._kind),
+    qzSpeakingAll,
+  ];
+  tiers.forEach((t, i) => t.forEach(p => { if (!tierOf.has(p)) tierOf.set(p, i); }));
+  const ranked = [...tierOf.entries()]
+    .map(([p, t]) => ({ p, s: Math.abs(Math.log((len(p) + 1) / (target + 1))) * 3 + t * 0.7 + Math.random() * 1.2 }))
+    .sort((x, y) => x.s - y.s);
+  const picked = [];
+  for (const { p } of ranked) {
+    if (picked.length >= 3) break;
+    if (qzClash(item, p, dir) || picked.some(x => qzClash(x, p, dir))) continue;
+    picked.push(p);
+  }
+  return picked;
+}
+
+function qzComboDecoys(item) {
+  const out = [item.trap];
+  const add = s => { if (s && s !== item.sound && !out.includes(s) && out.length < 3) out.push(s); };
+  qzShuffle(vcItems.filter(it => it !== item && it.tags.some(t => item.tags.includes(t)))).forEach(it => { add(it.sound); add(it.trap); });
+  qzShuffle(Object.keys(vcCarrier)).forEach(add);
+  return out.slice(0, 3);
+}
+
+function qzLetterDecoys(item, pool) {
+  const out = [];
+  const add = l => { if (l && l.thai !== item.thai && !out.includes(l) && out.length < 3) out.push(l); };
+  const byThai = t => consonantsData.find(c => c.thai === t);
+  qzShuffle(lookalikePairs.filter(p => laLetters(p).includes(item.thai))).forEach(p => laLetters(p).forEach(t => add(byThai(t))));
+  qzShuffle(consonantsData.filter(c => c.initial === item.initial)).forEach(add);
+  qzShuffle(pool).forEach(add);
+  qzShuffle(consonantsData).forEach(add);
+  return out.slice(0, 3);
+}
+
+function qzBuildQuestion(item) {
+  const src = qz.source;
+  let answers;
+  if (src === 'speaking') answers = [item].concat(qzSpeakingDecoys(item, qz.pool, qz.dir));
+  else if (src === 'combos') answers = [item.sound].concat(qzComboDecoys(item));
+  else answers = [item].concat(qzLetterDecoys(item, qz.pool));
+  return { item, answers: qzShuffle(answers), correct: answers[0], answered: false, picked: null };
+}
+
+function qzSpeakText(item) {
+  if (!item) return '';
+  if (qz && qz.source === 'combos') return item.w;
+  if (qz && qz.source === 'consonants') return item.thai + ' ' + item.name;
+  return item.tts || item.thai;
+}
+
+// ---------- running a quiz ----------
+function qzStart(items, opts) {
+  const src = qzSetup.source;
+  const pool = qzPool(src, qzSetup.sel[src]);
+  if (!pool.length) return;
+  const chosen = items || qzShuffle(pool).slice(0, qzQuestionCount(pool.length));
+  qz = {
+    source: src, dir: qzSetup.dir[src], rom: qzSetup.rom,
+    pool, items: chosen, i: 0, results: [], q: null, autoTimer: null,
+    bestKey: qzBestKey(), retry: !!(opts && opts.retry),
+  };
+  currentDeck = 'quiz';
+  document.getElementById('qz-play-area').hidden = false;
+  document.getElementById('qz-results').hidden = true;
+  showView('view-quiz');
+  window.scrollTo(0, 0);
+  qzRenderQuestion();
+}
+
+function qzRenderQuestion() {
+  clearTimeout(qz.autoTimer);
+  qzHideMonster();
+  const item = qz.items[qz.i];
+  qz.q = qzBuildQuestion(item);
+  const n = qz.items.length;
+  document.getElementById('qz-progress-fill').style.width = (qz.i / n * 100) + '%';
+  setText('qz-progress-label', (qz.i + 1) + ' / ' + n);
+  qzRenderTopCount();
+  document.getElementById('qz-card').classList.remove('flash-ok');
+
+  // prompt
+  const src = qz.source, dir = qz.dir;
+  let label = '', prompt = '', playable = false;
+  if (src === 'speaking' && dir === 'th-en') {
+    label = 'What does this mean?';
+    const long = item.thai.length > 18;
+    prompt = '<div class="qz-p-thai' + (long ? ' long' : '') + '">' + escHtml(item.thai) + '</div>' +
+      (showLoopless && item.thai.length <= LOOPLESS_MAX_CHARS ? '<div class="qz-p-alt">' + escHtml(item.thai) + '</div>' : '') +
+      (qz.rom ? '<div class="qz-p-rom">' + escHtml(item.phonetic) + '</div>' : '');
+    playable = true;
+  } else if (src === 'speaking') {
+    label = 'How do you say it in Thai?';
+    prompt = '<div class="qz-p-en' + (item.english.length > 40 ? ' long' : '') + '">' + escHtml(item.english) + '</div>';
+  } else if (src === 'combos') {
+    label = 'What’s the vowel sound?';
+    prompt = '<div class="qz-p-thai">' + escHtml(item.w) + '</div>' +
+      (showLoopless ? '<div class="qz-p-alt">' + escHtml(item.w) + '</div>' : '');
+  } else if (dir === 'glyph-name') {
+    label = 'Which letter is this?';
+    prompt = '<div class="qz-p-glyph">' + escHtml(item.thai) + '</div>';
+  } else {
+    label = 'Which letter is this?';
+    prompt = '<div class="qz-p-en">' + escHtml(item.letterName) + '</div><div class="qz-p-sub">' + escHtml(item.emoji || '') + ' ' + escHtml(item.exEng) + '</div>';
+    playable = true;
+  }
+  setText('qz-prompt-label', label);
+  document.getElementById('qz-prompt').innerHTML = prompt +
+    '<button class="qz-play" id="qz-play-btn" onclick="qzPlayPrompt()"' + (playable ? '' : ' hidden') + '>&#9834; Play</button>';
+
+  // answers
+  const ch = document.getElementById('qz-choices');
+  ch.classList.remove('answered', 'glyphs');
+  if (src === 'consonants' && dir === 'name-glyph') ch.classList.add('glyphs');
+  ch.innerHTML = qz.q.answers.map((a, i) => '<button class="la-choice qz-choice" onclick="qzAnswer(' + i + ')"><span class="qz-key">' + (i + 1) + '</span>' + qzAnswerHtml(a) + '</button>').join('');
+
+  const rv = document.getElementById('qz-reveal');
+  rv.classList.add('hidden');
+  rv.innerHTML = '';
+  document.getElementById('qz-next-btn').hidden = true;
+  qzPreloadMonster(item);
+}
+
+function qzAnswerHtml(a) {
+  const src = qz.source, dir = qz.dir;
+  if (src === 'speaking' && dir === 'th-en') return '<span class="qz-c-en">' + escHtml(a.english) + '</span>';
+  if (src === 'speaking') return '<span class="qz-c-thai' + (a.thai.length > 14 ? ' long' : '') + '">' + escHtml(a.thai) + '</span>' +
+    (qz.rom ? '<span class="qz-c-rom">' + escHtml(a.phonetic) + '</span>' : '');
+  if (src === 'combos') return '<span class="qz-c-sound">' + escHtml(a) + '</span>';
+  if (dir === 'glyph-name') return '<span class="qz-c-name">' + escHtml(a.letterName) + '</span>';
+  return '<span class="qz-c-glyph">' + escHtml(a.thai) + '</span>';
+}
+
+function qzRenderTopCount() {
+  const right = qz.results.filter(r => r.ok).length;
+  document.getElementById('qz-top-count').innerHTML = qz.results.length ? '<b>' + right + '</b> / ' + qz.results.length + ' right' : '';
+}
+
+function qzAnswer(i) {
+  if (!qz || !qz.q) return;
+  const q = qz.q;
+  const a = q.answers[i];
+  if (a === undefined) return;
+  if (q.answered) { qzPlayAnswer(a); return; }  // after answering, clicking an option plays it
+  q.answered = true;
+  q.picked = a;
+  const ok = a === q.correct;
+  qz.results.push({ item: q.item, ok });
+
+  const ch = document.getElementById('qz-choices');
+  ch.classList.add('answered');
+  ch.querySelectorAll('.qz-choice').forEach((b, j) => {
+    if (q.answers[j] === q.correct) b.classList.add('correct');
+    else if (j === i) b.classList.add('wrong');
+  });
+  qzRenderTopCount();
+  qzRenderReveal(ok);
+
+  if (ok) {
+    document.getElementById('qz-card').classList.add('flash-ok');
+    qz.autoTimer = setTimeout(qzNext, 1100);
+  } else {
+    qzShowMonster(q.item);
+    document.getElementById('qz-next-btn').hidden = false;
+  }
+  const play = document.getElementById('qz-play-btn');
+  if (play) play.hidden = false;
+}
+
+function qzRenderReveal(ok) {
+  const it = qz.q.item, src = qz.source;
+  let html = '<div class="la-verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'ถูกต้อง · Correct' : 'Not quite') + '</div>';
+  if (src === 'speaking') {
+    html += '<div class="qz-rv-word" onclick="qzPlayPrompt()" title="Click to hear it"><span class="qz-rv-thai">' + escHtml(it.thai) + '</span>' +
+      '<span class="qz-rv-rom">' + escHtml(it.phonetic) + '</span><span class="qz-rv-en">' + escHtml(it.english) + '</span></div>';
+    if (!ok && it.usage) html += '<div class="qz-rv-note">' + thLoop(escHtml(it.usage)) + '</div>';
+  } else if (src === 'combos') {
+    html += '<div class="qz-rv-word" onclick="qzPlayPrompt()" title="Click to hear it"><span class="qz-rv-thai">' + escHtml(it.w) + '</span>' +
+      '<span class="qz-rv-rom">' + escHtml(it.rom) + '</span><span class="qz-rv-en">' + escHtml(it.eng) + '</span></div>';
+    if (!ok) html += '<div class="qz-rv-note">' + thLoop(escHtml(it.br)) + '</div>';
+  } else {
+    html += '<div class="qz-rv-word" onclick="qzPlayPrompt()" title="Click to hear it"><span class="qz-rv-thai">' + escHtml(it.thai) + '</span>' +
+      '<span class="qz-rv-rom">' + escHtml(it.letterName) + '</span><span class="qz-rv-en">' + escHtml((it.emoji || '') + ' ' + it.exEng) + ' · ' + escHtml(it.cls) + ' class</span></div>';
+  }
+  const rv = document.getElementById('qz-reveal');
+  rv.innerHTML = html;
+  rv.classList.remove('hidden');
+}
+
+function qzPlayPrompt() {
+  if (!qz || !qz.q) return;
+  const src = qz.source, dir = qz.dir;
+  // before answering, only play when the sound doesn't give the answer away
+  const safe = (src === 'speaking' && dir === 'th-en') || (src === 'consonants' && dir === 'name-glyph');
+  if (!qz.q.answered && !safe) return;
+  speakThai(qzSpeakText(qz.q.item));
+}
+
+function qzPlayAnswer(a) {
+  if (qz.source === 'combos') { speakThai(vcCarrier[a] || ''); return; }
+  speakThai(qzSpeakText(a));
+}
+
+function qzNext() {
+  if (!qz || !qz.q || !qz.q.answered) return;
+  clearTimeout(qz.autoTimer);
+  qz.i++;
+  if (qz.i >= qz.items.length) qzFinish();
+  else qzRenderQuestion();
+}
+
+function qzFinish() {
+  qzHideMonster();
+  const total = qz.results.length;
+  const right = qz.results.filter(r => r.ok).length;
+  const pct = total ? Math.round(right / total * 100) : 0;
+  let isNewBest = false;
+  if (!qz.retry) {
+    const prev = qzBest[qz.bestKey];
+    if (prev == null || pct > prev) { isNewBest = prev != null; qzBest[qz.bestKey] = pct; }
+  }
+  qzMeta.taken = (qzMeta.taken || 0) + 1;
+  qzMeta.last = pct;
+  qzSaveScores();
+
+  document.getElementById('qz-play-area').hidden = true;
+  document.getElementById('qz-results').hidden = false;
+  document.getElementById('qz-progress-fill').style.width = '100%';
+  setText('qz-score-pct', pct + '%');
+  setText('qz-score-frac', right + ' / ' + total + ' correct');
+  setText('qz-score-line', pct === 100 ? 'Perfect! The monsters are speechless.' :
+    pct >= 80 ? 'สุดยอด! Nice work.' :
+    pct >= 50 ? 'Not bad. The monsters are mildly impressed.' :
+    '555... the monsters had a great time.');
+  const bestEl = document.getElementById('qz-score-best');
+  bestEl.classList.toggle('new', isNewBest);
+  bestEl.textContent = qz.retry ? 'Retry round · doesn’t count toward your best' :
+    isNewBest ? 'New best for this selection!' : 'Best for this selection: ' + qzBest[qz.bestKey] + '%';
+  setText('qz-results-note', '');
+  document.getElementById('qz-top-count').innerHTML = '';
+
+  const missed = qz.results.filter(r => !r.ok).map(r => r.item);
+  qz.missed = missed;
+  let actions = '';
+  if (missed.length) actions += '<button class="btn primary" onclick="qzRetryMissed()">Retry missed (' + missed.length + ')</button>';
+  if (missed.length && qz.source === 'speaking') actions += '<button class="btn" onclick="qzMissedToPile()">+ Add missed to study pile</button>';
+  actions += '<button class="btn' + (missed.length ? '' : ' primary') + '" onclick="qzStart()">New quiz, same setup</button>';
+  actions += '<button class="btn" onclick="qzBackToSetup()">Change setup</button>';
+  document.getElementById('qz-results-actions').innerHTML = actions;
+
+  document.getElementById('qz-missed').innerHTML = missed.length
+    ? '<div class="qz-missed-title">Missed · click to hear</div>' + missed.map((it, i) => {
+        const [th, rom, en] = qz.source === 'speaking' ? [it.thai, it.phonetic, it.english]
+          : qz.source === 'combos' ? [it.w, it.rom + ' · vowel ' + it.sound, it.eng]
+          : [it.thai, it.letterName, (it.emoji || '') + ' ' + it.exEng];
+        return '<div class="qz-missed-row" onclick="qzPlayMissed(' + i + ')"><span class="qz-m-thai">' + escHtml(th) + '</span>' +
+          '<span class="qz-m-rom">' + escHtml(rom) + '</span><span class="qz-m-en">' + escHtml(en) + '</span></div>';
+      }).join('')
+    : '';
+  qzRenderHome();
+}
+
+function qzPlayMissed(i) { if (qz && qz.missed && qz.missed[i]) speakThai(qzSpeakText(qz.missed[i])); }
+function qzRetryMissed() { if (qz && qz.missed && qz.missed.length) qzStart(qzShuffle(qz.missed), { retry: true }); }
+function qzMissedToPile() {
+  if (!qz || !qz.missed) return;
+  let added = 0;
+  qz.missed.forEach(p => { const id = qzSpeakingId(p); if (!pileIds.includes(id)) { pileIds.push(id); added++; } });
+  savePile();
+  setText('qz-results-note', added ? 'Added ' + added + ' to your study pile' : 'Already in your study pile');
+}
+
+function qzBackToSetup() {
+  if (qz) clearTimeout(qz.autoTimer);
+  qzEnter();
+}
+
+// ---------- the monster ----------
+let qzSnarkBag = [];
+function qzNextSnark() {
+  if (!qzSnarkBag.length) qzSnarkBag = qzShuffle(QZ_SNARK);
+  return qzSnarkBag.pop();
+}
+
+function qzMonsterLetter(item) {
+  if (!qz) return 'ก';
+  if (qz.source === 'consonants') return item.thai;
+  const text = qz.source === 'combos' ? item.w : item.thai;
+  const letters = [...new Set((String(text).match(/[ก-ฮ]/g) || []).filter(l => QZ_MONSTER_IDS[l]))];
+  if (letters.length) return letters[Math.floor(Math.random() * letters.length)];
+  const all = Object.keys(QZ_MONSTER_IDS);
+  return all[Math.floor(Math.random() * all.length)];
+}
+
+function qzPreloadMonster(item) {
+  const letter = qzMonsterLetter(item);
+  qz.q.monster = letter;
+  const img = new Image();
+  img.src = QZ_MONSTER_BASE + QZ_MONSTER_IDS[letter] + '.webp';
+}
+
+function qzShowMonster(item) {
+  const box = document.getElementById('qz-monster');
+  const img = document.getElementById('qz-monster-img');
+  const letter = (qz.q && qz.q.monster) || qzMonsterLetter(item);
+  box.classList.remove('noimg', 'show');
+  img.onerror = () => box.classList.add('noimg');
+  img.src = QZ_MONSTER_BASE + QZ_MONSTER_IDS[letter] + '.webp';
+  setText('qz-monster-glyph', letter);
+  document.getElementById('qz-balloon').innerHTML = thLoop(escHtml(qzNextSnark()));
+  void box.offsetWidth;  // restart the pop-in animation
+  box.classList.add('show');
+}
+
+function qzHideMonster() {
+  const box = document.getElementById('qz-monster');
+  if (box) box.classList.remove('show');
+}
+
+// ---------- keys ----------
+document.addEventListener('keydown', e => {
+  if (e === navEvt) return;  // this keypress already moved to another screen
+  if (currentDeck !== 'quiz' && currentDeck !== 'quiz-select') return;
+  if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
+  if (currentDeck === 'quiz-select') {
+    if (e.key === 'Escape') { goHome(); return; }
+    if (e.key === 'Enter') { e.preventDefault(); qzStart(); return; }
+    return;
+  }
+  if (e.key === 'Escape') { qzBackToSetup(); return; }
+  const inResults = !document.getElementById('qz-results').hidden;
+  if (inResults) {
+    if (e.key === 'Enter') { e.preventDefault(); if (qz && qz.missed && qz.missed.length) qzRetryMissed(); else qzStart(); }
+    return;
+  }
+  if (['1', '2', '3', '4'].includes(e.key)) { qzAnswer(Number(e.key) - 1); return; }
+  if (e.key === 'p' || e.key === 'P') { qzPlayPrompt(); return; }
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); qzNext(); }
+});
+
+qzRenderHome();
 </script>
 
 <!-- ============ STUDY SESSION BAR + MODAL (v0.26) ============ -->
