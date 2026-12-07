@@ -1850,6 +1850,23 @@
   .qz-balloon .th-loop { color: #000; }
   .qz-monster.show .qz-balloon { transform: scale(1); transition-delay: 0.28s; }
   @keyframes qz-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+  /* end-screen party: dancing monsters (80%+) and confetti (100%) */
+  .qz-dancers { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin: 44px auto 0; min-height: 0; }
+  .qz-dancers:empty { display: none; }
+  .qz-dancer { width: 120px; height: 140px; transform-origin: 50% 100%; animation: qz-dance 0.7s ease-in-out infinite alternate; }
+  .qz-dancer img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6)); }
+  @keyframes qz-dance {
+    0%   { transform: translateY(0) rotate(-9deg) scale(1, 1); }
+    45%  { transform: translateY(-26px) rotate(0deg) scale(0.94, 1.08); }
+    100% { transform: translateY(0) rotate(9deg) scale(1.06, 0.94); }
+  }
+  .qz-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 70; }
+  .qz-confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; opacity: 0.95; animation: qz-fall linear forwards; }
+  @keyframes qz-fall {
+    to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); opacity: 0.9; }
+  }
+  @media (prefers-reduced-motion: reduce) { .qz-dancer { animation: none; } .qz-confetti { display: none; } }
+  @media (max-width: 900px) { .qz-dancer { width: 80px; height: 95px; } }
   @media (max-width: 900px) { .qz-monster { width: 150px; right: 12px; } .qz-balloon { font-size: 13px; max-width: 190px; } }
 </style>
 </head>
@@ -1860,7 +1877,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.37a</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.38</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -2349,6 +2366,7 @@
     <div class="qz-score-frac" id="qz-score-frac">0 / 0 correct</div>
     <div class="qz-score-line" id="qz-score-line"></div>
     <div class="qz-score-best" id="qz-score-best"></div>
+    <div class="qz-dancers" id="qz-dancers"></div>
     <div class="qz-results-actions" id="qz-results-actions"></div>
     <div class="qz-results-note" id="qz-results-note"></div>
     <div class="qz-missed" id="qz-missed"></div>
@@ -9853,6 +9871,7 @@ function qzGroupToggle(keysJson) {
 }
 
 function qzEnter() {
+  qzClearParty();
   currentDeck = 'quiz-select';
   qzHideMonster();
   qzRenderSetup();
@@ -9974,6 +9993,7 @@ function qzStart(items, opts) {
 
 function qzRenderQuestion() {
   clearTimeout(qz.autoTimer);
+  qzClearParty();
   qzHideMonster();
   const item = qz.items[qz.i];
   qz.q = qzBuildQuestion(item);
@@ -10153,6 +10173,7 @@ function qzFinish() {
   actions += '<button class="btn" onclick="qzBackToSetup()">Change setup</button>';
   document.getElementById('qz-results-actions').innerHTML = actions;
 
+  qzParty(pct);
   document.getElementById('qz-missed').innerHTML = missed.length
     ? '<div class="qz-missed-title">Missed · click to hear</div>' + missed.map((it, i) => {
         const [th, rom, en] = qz.source === 'speaking' ? [it.thai, it.phonetic, it.english]
@@ -10193,6 +10214,42 @@ function qzSay(text) {
     if (v) utt.voice = v;
     window.speechSynthesis.speak(utt);
   }, 60);
+}
+
+// ---------- end-screen party ----------
+function qzParty(pct) {
+  qzClearParty();
+  if (pct < 80) return;
+  const letters = qzShuffle(Object.keys(QZ_MONSTER_IDS)).slice(0, pct === 100 ? 5 : 3);
+  document.getElementById('qz-dancers').innerHTML = letters.map((l, i) =>
+    '<div class="qz-dancer" style="animation-delay:' + (i * 0.17).toFixed(2) + 's;animation-duration:' + (0.55 + Math.random() * 0.3).toFixed(2) + 's">' +
+    '<img src="' + QZ_MONSTER_BASE + QZ_MONSTER_IDS[l] + '.webp" alt="" onerror="this.parentNode.remove()"></div>').join('');
+  if (pct === 100) qzConfetti();
+}
+
+function qzConfetti() {
+  const colors = ['#c8ff00', '#d4a843', '#d9da4a', '#F0A020', '#D63384', '#4FA8E0', '#8BC34A', '#B39DDB', '#22B8CF', '#ffffff'];
+  const layer = document.createElement('div');
+  layer.className = 'qz-confetti';
+  layer.id = 'qz-confetti';
+  let html = '';
+  for (let i = 0; i < 140; i++) {
+    const w = 6 + Math.random() * 7, h = 8 + Math.random() * 10;
+    html += '<i style="left:' + (Math.random() * 100).toFixed(1) + 'vw;width:' + w.toFixed(0) + 'px;height:' + h.toFixed(0) + 'px;' +
+      'background:' + colors[i % colors.length] + ';' + (Math.random() < 0.3 ? 'border-radius:50%;' : '') +
+      'animation-duration:' + (2.6 + Math.random() * 2.2).toFixed(2) + 's;animation-delay:' + (Math.random() * 1.4).toFixed(2) + 's;' +
+      '--dx:' + ((Math.random() - 0.5) * 240).toFixed(0) + 'px;--rot:' + (Math.random() * 1080 - 540).toFixed(0) + 'deg"></i>';
+  }
+  layer.innerHTML = html;
+  document.body.appendChild(layer);
+  layer._timer = setTimeout(() => layer.remove(), 6500);
+}
+
+function qzClearParty() {
+  const d = document.getElementById('qz-dancers');
+  if (d) d.innerHTML = '';
+  const c = document.getElementById('qz-confetti');
+  if (c) { clearTimeout(c._timer); c.remove(); }
 }
 
 // ---------- the monster ----------
