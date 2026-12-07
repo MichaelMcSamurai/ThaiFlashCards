@@ -1860,7 +1860,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.37</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.37a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10048,6 +10048,7 @@ function qzAnswer(i) {
   if (q.answered) { qzPlayAnswer(a); return; }  // after answering, clicking an option plays it
   q.answered = true;
   q.picked = a;
+  qzPlayAnswer(a);  // say the one you clicked, right or wrong
   const ok = a === q.correct;
   qz.results.push({ item: q.item, ok });
 
@@ -10097,12 +10098,12 @@ function qzPlayPrompt() {
   // before answering, only play when the sound doesn't give the answer away
   const safe = (src === 'speaking' && dir === 'th-en') || (src === 'consonants' && dir === 'name-glyph');
   if (!qz.q.answered && !safe) return;
-  speakThai(qzSpeakText(qz.q.item));
+  qzSay(qzSpeakText(qz.q.item));
 }
 
 function qzPlayAnswer(a) {
-  if (qz.source === 'combos') { speakThai(vcCarrier[a] || ''); return; }
-  speakThai(qzSpeakText(a));
+  if (qz.source === 'combos') { qzSay(vcCarrier[a] || ''); return; }
+  qzSay(qzSpeakText(a));
 }
 
 function qzNext() {
@@ -10164,7 +10165,7 @@ function qzFinish() {
   qzRenderHome();
 }
 
-function qzPlayMissed(i) { if (qz && qz.missed && qz.missed[i]) speakThai(qzSpeakText(qz.missed[i])); }
+function qzPlayMissed(i) { if (qz && qz.missed && qz.missed[i]) qzSay(qzSpeakText(qz.missed[i])); }
 function qzRetryMissed() { if (qz && qz.missed && qz.missed.length) qzStart(qzShuffle(qz.missed), { retry: true }); }
 function qzMissedToPile() {
   if (!qz || !qz.missed) return;
@@ -10177,6 +10178,21 @@ function qzMissedToPile() {
 function qzBackToSetup() {
   if (qz) clearTimeout(qz.autoTimer);
   qzEnter();
+}
+
+// Speech for the quiz (Word Catch's speakThai is private to that game).
+// Short delay after cancel() dodges Chrome's stuck-queue bug, like pronounce().
+function qzSay(text) {
+  if (!text || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  setTimeout(() => {
+    const utt = new SpeechSynthesisUtterance(text);
+    utt.lang = 'th-TH';
+    utt.rate = 0.85;
+    const v = window.speechSynthesis.getVoices().find(v => v.lang === 'th-TH' || v.lang.startsWith('th'));
+    if (v) utt.voice = v;
+    window.speechSynthesis.speak(utt);
+  }, 60);
 }
 
 // ---------- the monster ----------
