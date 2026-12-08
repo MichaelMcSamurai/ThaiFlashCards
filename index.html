@@ -1933,7 +1933,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.40d</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.40e</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10776,7 +10776,7 @@ function tbRenderWheel() {
       const [lx, ly] = pt(R2 + 38, mid);
       // On the full wheel each label shows the word order, with # where the number goes:
       // ตี # · # โมงเช้า · บ่าย # โมง · # โมงเย็น · # ทุ่ม
-      const P = lvl === 0 ? TB_ORDER[b.id] : null, H = '<tspan font-family="IBM Plex Mono, monospace" font-weight="700" fill="#f7f7f2">#</tspan>';
+      const P = lvl === 0 ? TB_ORDER[b.id] : null, H = '<tspan font-family="Helvetica, Arial, sans-serif" font-weight="600" fill="#f7f7f2">#</tspan>';
       const thTxt = P ? P[0].replace('#', H) : b.th, rTxt = P ? P[1].replace('#', H) : b.r;
       s += '<text x="' + f(lx) + '" y="' + f(ly - 5) + '" text-anchor="middle" font-family="Niramit, serif" font-size="17" fill="' + b.color + '">' + thTxt + '</text>';
       if (tbState.rom) s += '<text x="' + f(lx) + '" y="' + f(ly + 11) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a7a7a">' + rTxt + '</text>';
