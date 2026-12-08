@@ -1933,7 +1933,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.41</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.41a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10840,6 +10840,12 @@ document.addEventListener('keydown', e => {
   if (e.key === 'p' || e.key === 'P') { e.preventDefault(); tbPlay(); return; }
   if (e.key === 'w' || e.key === 'W') { e.preventDefault(); tbSetLevel((tbState.level + 1) % 4); return; }
 });
+
+// Deep links: index.html#time opens Time Builder directly (any deck tile's id works, e.g. #quiz, #combos).
+(function openDeckFromLink() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id && /^[a-z]+$/.test(id) && document.querySelector('[onclick="enterDeck(\'' + id + '\')"]')) setTimeout(() => enterDeck(id), 0);
+})();
 </script>
 
 <!-- ============ STUDY SESSION BAR + MODAL (v0.26) ============ -->
