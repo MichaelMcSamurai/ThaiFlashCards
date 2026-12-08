@@ -1933,7 +1933,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.40e</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.41</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10536,6 +10536,19 @@ const TB_ORDER = {
   tii: ['ตี #', 'dtii #'], chao: ['# โมงเช้า', '# mooŋ cháao'], sai: ['# โมง', '# mooŋ'],
   bai: ['บ่าย # โมง', 'bàai # mooŋ'], yen: ['# โมงเย็น', '# mooŋ yen'], thum: ['# ทุ่ม', '# thûm'],
 };
+const TB_GONG = (x, y) => '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"><title>gong (โมง)</title>' +
+  '<path d="M-10 9 V-7 H10 V9" fill="none" stroke="#a0714a" stroke-width="2" stroke-linecap="round"/>' +
+  '<line x1="-3" y1="-7" x2="-2" y2="-4" stroke="#a0714a" stroke-width="1"/><line x1="3" y1="-7" x2="2" y2="-4" stroke="#a0714a" stroke-width="1"/>' +
+  '<circle cx="0" cy="2" r="6.5" fill="#d4a843" stroke="#8a6a1e" stroke-width="1"/><circle cx="0" cy="2" r="2.3" fill="#f2cf6b" stroke="#8a6a1e" stroke-width=".8"/></g>';
+const TB_DRUM = (x, y) => '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"><title>drum (ทุ่ม)</title>' +
+  '<path d="M-9 -3 V6 A9 3.5 0 0 0 9 6 V-3" fill="#b8403a" stroke="#6e1f1b" stroke-width="1"/>' +
+  '<path d="M-9 -1 L-4 7 M-3 -1 L2 8 M3 -1 L7 7" stroke="#f0d9b5" stroke-width=".9" fill="none"/>' +
+  '<ellipse cx="0" cy="-3" rx="9" ry="3.5" fill="#f3e6c8" stroke="#6e1f1b" stroke-width="1"/></g>';
+const TB_MALLET = (x, y) => '<g transform="translate(' + x.toFixed(1) + ' ' + (y + 5).toFixed(1) + ')"><title>strike (ตี)</title>' +
+  '<line x1="-8" y1="8" x2="3" y2="-3" stroke="#a0714a" stroke-width="2.4" stroke-linecap="round"/>' +
+  '<circle cx="5" cy="-5" r="4.2" fill="#e8d8b0" stroke="#8a6a1e" stroke-width="1"/>' +
+  '<path d="M9 -11 l2 -2 M11 -5 h3 M5 -12 v-3" stroke="#f7f7f2" stroke-width="1.2" stroke-linecap="round"/></g>';
+const TB_ICON = { tii: TB_MALLET, chao: TB_GONG, sai: TB_GONG, bai: TB_GONG, yen: TB_GONG, thum: TB_DRUM };
 const TB_BLOCK_BY_ID = Object.fromEntries(TB_BLOCKS.map(b => [b.id, b]));
 function tbBlockOf(h) { return TB_BLOCKS.find(b => b.hours.includes(h)); }
 function tbNumFor(h) {
@@ -10780,6 +10793,9 @@ function tbRenderWheel() {
       const thTxt = P ? P[0].replace('#', H) : b.th, rTxt = P ? P[1].replace('#', H) : b.r;
       s += '<text x="' + f(lx) + '" y="' + f(ly - 5) + '" text-anchor="middle" font-family="Niramit, serif" font-size="17" fill="' + b.color + '">' + thTxt + '</text>';
       if (tbState.rom) s += '<text x="' + f(lx) + '" y="' + f(ly + 11) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a7a7a">' + rTxt + '</text>';
+      // Full wheel: what the word once sounded like. โมง = the daytime gong, ทุ่ม = the evening drum,
+      // ตี = "strike", the watchman's mallet after midnight.
+      if (lvl === 0 && TB_ICON[b.id]) s += TB_ICON[b.id](lx, ly + (tbState.rom ? 27 : 13));
       // with romanization on, NOON and MIDNIGHT get an English word too, to help you get your bearings
       if (tbState.rom && (b.id === 'noon' || b.id === 'midnight')) s += '<text x="' + f(lx) + '" y="' + f(ly + 25) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#e8e8e8">' + b.en.toUpperCase() + '</text>';
     });
