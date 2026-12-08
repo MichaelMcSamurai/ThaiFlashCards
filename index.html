@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Thai:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Niramit:wght@300;400&family=Noto+Sans+Thai:wght@400;500&family=Kanit:wght@400&family=Prompt:wght@400&family=Mitr:wght@400&family=Chakra+Petch:wght@400&family=Bai+Jamjuree:wght@400&family=Athiti:wght@500&family=K2D:wght@400&family=Pattaya&display=swap" rel="stylesheet">
 <style>
+  #tb-undo-btn:disabled, #tb-clear-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
@@ -1915,6 +1916,9 @@
   .tb-wheel-note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--thai-gold); min-height: 15px; margin-top: 6px; }
   .tb-seg { transition: opacity 0.2s; }
   .tb-seg.hit { stroke: #fff; stroke-width: 2.5; }
+  .tb-seg { cursor: pointer; }
+  .tb-seg:hover { fill-opacity: 0.85; }
+  #tb-wheel svg text { pointer-events: none; }
   .tb-settings { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; align-items: center; margin: 4px 0 18px; }
   .tb-settings .tb-set-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
   .tb-settings .cat-btn { padding: 5px 11px; font-size: 11px; }
@@ -1929,7 +1933,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.40</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.40c</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10614,6 +10618,8 @@ function tbRender() {
   document.getElementById('tb-time-sub').textContent = String(tb.hour).padStart(2, '0') + ':00';
   const ans = document.getElementById('tb-answer');
   ans.classList.toggle('empty', !tb.tokens.length);
+  // once the answer is checked, Undo and Clear do nothing, so grey them out
+  ['tb-undo-btn', 'tb-clear-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = tb.checked || !tb.tokens.length; });
   ans.innerHTML = tb.tokens.map((t, i) => tbTileHtml(t, 'placed' + (TB_NUM_VALUE[t] ? ' num' : ' word'), 'tbRemoveAt(' + i + ')', tb.checked ? '' : 'Remove')).join('');
   document.getElementById('view-time').classList.toggle('no-rom', !tbState.rom);
   document.querySelectorAll('#tb-word-tiles .tb-tile, #tb-num-tiles .tb-tile').forEach(b => { b.disabled = tb.checked; });
@@ -10748,7 +10754,7 @@ function tbRenderWheel() {
     const b = tbBlockOf(h), mid = (h - 12) * 15, a0 = mid - 7.5, a1 = mid + 7.5;
     const [x0, y0] = pt(R2, a0), [x1, y1] = pt(R2, a1), [x2, y2] = pt(R1, a1), [x3, y3] = pt(R1, a0);
     const hit = tb.checked && h === tb.hour;
-    s += '<path class="tb-seg' + (hit ? ' hit' : '') + '" d="M' + f(x0) + ' ' + f(y0) + ' A' + R2 + ' ' + R2 + ' 0 0 1 ' + f(x1) + ' ' + f(y1) +
+    s += '<path data-h="' + h + '" class="tb-seg' + (hit ? ' hit' : '') + '" d="M' + f(x0) + ' ' + f(y0) + ' A' + R2 + ' ' + R2 + ' 0 0 1 ' + f(x1) + ' ' + f(y1) +
       ' L' + f(x2) + ' ' + f(y2) + ' A' + R1 + ' ' + R1 + ' 0 0 0 ' + f(x3) + ' ' + f(y3) + ' Z" fill="' + b.color + '" fill-opacity="' + (hit ? 0.95 : 0.55) + '" stroke="#000" stroke-width="1.5"/>';
     const c = tbClock(h), n = tbNumFor(h);
     if (lvl === 0 && n !== null && n !== c.h12) {
@@ -10766,6 +10772,8 @@ function tbRenderWheel() {
       const [lx, ly] = pt(R2 + 38, mid);
       s += '<text x="' + f(lx) + '" y="' + f(ly - 5) + '" text-anchor="middle" font-family="Niramit, serif" font-size="17" fill="' + b.color + '">' + b.th + '</text>';
       if (tbState.rom) s += '<text x="' + f(lx) + '" y="' + f(ly + 11) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a7a7a">' + b.r + '</text>';
+      // with romanization on, NOON and MIDNIGHT get an English word too, to help you get your bearings
+      if (tbState.rom && (b.id === 'noon' || b.id === 'midnight')) s += '<text x="' + f(lx) + '" y="' + f(ly + 25) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.5" fill="#e8e8e8">' + b.en.toUpperCase() + '</text>';
     });
   }
   s += '<line x1="0" y1="-70" x2="0" y2="70" stroke="#262626" stroke-width="1"/>' +
@@ -10775,6 +10783,13 @@ function tbRenderWheel() {
     '<text x="0" y="60" text-anchor="middle" font-size="18">&#127769;</text>';
   s += '</svg>';
   el.innerHTML = s;
+  // tap a segment to hear that hour said the Thai way
+  el.onclick = e => {
+    const seg = e.target.closest('[data-h]'); if (!seg) return;
+    const h = +seg.dataset.h, toks = tbAnswers(h)[0];
+    speakCluster(toks.join(''));
+    document.getElementById('tb-wheel-note').textContent = tbEnglish(h) + ' · ' + toks.join('') + (tbState.rom ? ' · ' + tbRomOf(toks) : '');
+  };
 }
 
 // ---------- home tile ----------
