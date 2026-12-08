@@ -1868,6 +1868,58 @@
   @media (prefers-reduced-motion: reduce) { .qz-dancer { animation: none; } .qz-confetti { display: none; } }
   @media (max-width: 900px) { .qz-dancer { width: 80px; height: 95px; } }
   @media (max-width: 900px) { .qz-monster { width: 150px; right: 12px; } .qz-balloon { font-size: 13px; max-width: 190px; } }
+  /* ============ TIME BUILDER (v0.40) ============ */
+  #view-time { max-width: 1120px; }
+  #view-time header { max-width: 700px; margin-left: auto; margin-right: auto; }
+  #view-time .kbd-hints { margin-top: 18px; }
+  .tb-layout { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 26px; align-items: start; max-width: 1040px; margin: 0 auto; }
+  .tb-layout.no-wheel { grid-template-columns: minmax(0, 1fr); max-width: 680px; }
+  .tb-layout.no-wheel .tb-wheel-wrap { display: none; }
+  .tb-score { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--muted); }
+  .tb-score b { color: var(--accent); font-weight: 500; }
+  .tb-card { max-width: none; padding: 20px 22px 22px; transition: border-color 0.2s, box-shadow 0.2s; }
+  .tb-card.ok { border-color: var(--success); box-shadow: 0 0 0 3px rgba(76,175,80,0.22); }
+  .tb-card.bad { border-color: var(--special-color); }
+  .tb-time { font-family: 'Libre Baskerville', serif; font-size: clamp(48px, 9vw, 72px); color: var(--text); line-height: 1.1; margin: 10px 0 2px; }
+  .tb-time small { font-size: 0.45em; color: var(--muted); margin-left: 8px; letter-spacing: 1px; }
+  .tb-time-sub { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); letter-spacing: 1px; margin-bottom: 16px; }
+  .tb-answer { min-height: 76px; border: 1px dashed var(--border); border-radius: 4px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px; margin-bottom: 14px; }
+  .tb-answer.empty::before { content: 'Click the tiles to build the time in Thai'; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--muted); }
+  .tb-row-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
+  .tb-tiles { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+  .tb-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--thai-gold); cursor: pointer; padding: 6px 10px 5px; min-width: 52px; display: inline-flex; flex-direction: column; align-items: center; transition: border-color 0.15s, transform 0.1s; }
+  .tb-tile:hover { border-color: var(--accent); }
+  .tb-tile:active { transform: scale(0.96); }
+  .tb-tile .tb-th { font-family: 'Niramit', serif; font-size: 24px; line-height: 1.3; }
+  .tb-tile .tb-rom { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+  .tb-tile.word .tb-th { color: var(--accent); }
+  .tb-tile.placed { border-color: var(--thai-gold); }
+  .tb-tile[disabled] { opacity: 0.4; cursor: default; }
+  .no-rom .tb-rom { display: none; }
+  .tb-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .tb-feedback { margin-top: 16px; text-align: left; border-top: 1px solid var(--border); padding-top: 14px; }
+  .tb-feedback[hidden] { display: none; }
+  .tb-fb-head { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .tb-fb-head.ok { color: var(--success); }
+  .tb-fb-head.bad { color: var(--special-color); }
+  .tb-fb-answer { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .tb-fb-th { font-family: 'Niramit', serif; font-size: 34px; color: var(--thai-gold); }
+  .tb-fb-rom { font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: var(--muted); }
+  .tb-fb-why { font-family: 'Libre Baskerville', serif; font-size: 15px; line-height: 1.6; color: var(--text); margin-top: 8px; }
+  .tb-fb-why .th { font-family: 'Niramit', serif; color: var(--thai-gold); font-size: 1.15em; }
+  .tb-fb-also { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .tb-fb-also .th { font-family: 'Niramit', serif; color: var(--thai-gold); font-size: 15px; }
+  .tb-wheel-wrap { background: var(--card-front); border: 1px solid var(--border); border-radius: 4px; padding: 14px 12px 12px; text-align: center; }
+  .tb-wheel-wrap svg { width: 100%; height: auto; display: block; }
+  .tb-wheel-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .tb-wheel-note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--thai-gold); min-height: 15px; margin-top: 6px; }
+  .tb-seg { transition: opacity 0.2s; }
+  .tb-seg.hit { stroke: #fff; stroke-width: 2.5; }
+  .tb-settings { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; align-items: center; margin: 4px 0 18px; }
+  .tb-settings .tb-set-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+  .tb-settings .cat-btn { padding: 5px 11px; font-size: 11px; }
+  .tb-blocks .cat-btn { font-family: 'Niramit', 'IBM Plex Mono', sans-serif; text-transform: none; letter-spacing: 0.5px; }
+  @media (max-width: 900px) { .tb-layout { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -1877,7 +1929,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.39</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.40</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -1945,6 +1997,18 @@
         <div class="deck-progress-row">
           <div class="deck-progress-track"><div class="deck-progress-fill" id="home-progress-quiz"></div></div>
           <div class="deck-progress-label" id="home-progress-label-quiz">No quizzes yet</div>
+        </div>
+      </div>
+      <div class="deck-card" onclick="enterDeck('time')">
+        <div class="deck-card-top">
+          <div class="deck-thai-label">บอกเวลา</div>
+          <div class="deck-count-tag">24 hours</div>
+        </div>
+        <div class="deck-title">Time <span>Builder</span></div>
+        <div class="deck-desc">Tell time the Thai way &mdash; ตี, โมงเช้า, บ่าย, โมงเย็น, ทุ่ม &mdash; built from tiles, with a day wheel that fades</div>
+        <div class="deck-progress-row">
+          <div class="deck-progress-track"><div class="deck-progress-fill" id="home-progress-time"></div></div>
+          <div class="deck-progress-label" id="home-progress-label-time">Not started</div>
         </div>
       </div>
     </div>
@@ -2298,6 +2362,60 @@
     <div class="kbd-hint"><kbd>Y</kbd> Got it</div>
     <div class="kbd-hint"><kbd>N</kbd> Learning</div>
     <div class="kbd-hint"><kbd>P</kbd> Pronounce</div>
+  </div>
+</div>
+
+<!-- ============ TIME BUILDER (v0.40) ============ -->
+<div class="container view" id="view-time">
+  <div class="deck-topbar">
+    <button class="btn-back" onclick="goHome()">&larr; Decks</button>
+    <div class="deck-topbar-spacer"></div>
+    <div class="tb-score" id="tb-score"></div>
+  </div>
+  <header>
+    <div class="logo-thai">บอกเวลา</div>
+    <h1>Time <span>Builder</span></h1>
+    <p class="subtitle">PICK THE BLOCK, PICK THE NUMBER, BUILD THE TIME</p>
+  </header>
+
+  <div class="tb-settings">
+    <span><span class="tb-set-label">Wheel</span><span id="tb-wheel-levels"></span></span>
+    <span><button class="cat-btn" id="tb-rom-btn" onclick="tbToggleRom()">Romanization</button></span>
+  </div>
+  <div class="tb-settings tb-blocks" id="tb-blocks"></div>
+
+  <div class="tb-layout" id="tb-layout">
+    <div>
+      <div class="la-card tb-card" id="tb-card">
+        <div class="la-prompt">Say this time in Thai</div>
+        <div class="tb-time" id="tb-time"></div>
+        <div class="tb-time-sub" id="tb-time-sub"></div>
+        <div class="tb-answer empty" id="tb-answer"></div>
+        <div class="tb-row-label">Time words</div>
+        <div class="tb-tiles" id="tb-word-tiles"></div>
+        <div class="tb-row-label">Numbers</div>
+        <div class="tb-tiles" id="tb-num-tiles"></div>
+        <div class="tb-actions">
+          <button class="btn" id="tb-undo-btn" onclick="tbUndo()">&larr; Undo</button>
+          <button class="btn" id="tb-clear-btn" onclick="tbClear()">Clear</button>
+          <button class="btn primary" id="tb-check-btn" onclick="tbCheck()">Check</button>
+          <button class="btn primary" id="tb-next-btn" onclick="tbNext()" hidden>Next &rarr;</button>
+        </div>
+        <div class="tb-feedback" id="tb-feedback" hidden></div>
+      </div>
+      <div class="kbd-hints">
+        <div class="kbd-hint"><kbd>Enter</kbd> Check / Next</div>
+        <div class="kbd-hint"><kbd>Backspace</kbd> Undo</div>
+        <div class="kbd-hint"><kbd>P</kbd> Play answer</div>
+        <div class="kbd-hint"><kbd>W</kbd> Fade wheel</div>
+        <div class="kbd-hint"><kbd>Esc</kbd> Decks</div>
+      </div>
+    </div>
+    <div class="tb-wheel-wrap">
+      <div class="tb-wheel-title">Day wheel &middot; noon on top, midnight at the bottom</div>
+      <div id="tb-wheel"></div>
+      <div class="tb-wheel-note" id="tb-wheel-note"></div>
+    </div>
   </div>
 </div>
 
@@ -6452,6 +6570,11 @@ function enterDeck(deckId) {
     qzEnter();
     return;
   }
+
+  if (deckId === 'time') {
+    tbEnter();
+    return;
+  }
 }
 
 // ============================================================
@@ -7604,7 +7727,7 @@ if (window.speechSynthesis) {
 document.addEventListener('keydown', e => {
   if (e === navEvt) return;  // this keypress already moved to another screen
   if (!currentDeck) return;
-  if (['lookalikes', 'combos', 'classes', 'tones', 'readinghub', 'quiz', 'quiz-select'].includes(currentDeck)) return; // own key handlers (LOOKALIKES / VOWEL COMBOS sections)
+  if (['lookalikes', 'combos', 'classes', 'tones', 'readinghub', 'quiz', 'quiz-select', 'time'].includes(currentDeck)) return; // own key handlers (LOOKALIKES / VOWEL COMBOS sections)
   if (currentDeck === 'speaking-select') {
     if (e.target && e.target.id === 'sp-search-input') {
       if (e.key === 'Escape') { e.preventDefault(); clearSpeakingSearch(); e.target.blur(); }
@@ -9377,7 +9500,7 @@ const STUDY_AREAS = {
   'view-speaking': 'Speaking', 'view-speaking-select': 'Speaking',
   'view-reading': 'Reading & Writing', 'view-reading-select': 'Reading & Writing',
   'view-lookalikes': 'Lookalikes', 'view-combos': 'Vowel Combos', 'view-classes': 'Tones: Class Sorter', 'view-tones': 'Tones', 'view-readinghub': 'Reading',
-  'view-quiz': 'Quizmeister', 'view-quiz-select': 'Quizmeister',
+  'view-quiz': 'Quizmeister', 'view-quiz-select': 'Quizmeister', 'view-time': 'Time Builder',
   'view-wordgame': 'Word Catch', 'view-home': 'Home screen'
 };
 
@@ -10369,6 +10492,315 @@ document.addEventListener('keydown', e => {
 });
 
 qzRenderHome();
+// ============================================================
+// TIME BUILDER (v0.40) - tell time the Thai way.
+// The day splits into blocks (ตี / โมงเช้า / โมง (สาย) / เที่ยง / บ่าย /
+// โมงเย็น / ทุ่ม / เที่ยงคืน). Each answer is two choices: which block,
+// then which number. You build it from tiles; wrong answers say which of
+// the two choices went wrong. The day wheel beside it fades as you improve:
+// Full (labels + counts) -> Labels -> Colors -> Off.
+// ============================================================
+const TB_KEY = 'thai-time-builder-v1';
+const TB_NUMS = { 1: ['หนึ่ง', 'nʉ̀ŋ'], 2: ['สอง', 'sɔ̆ɔŋ'], 3: ['สาม', 'săam'], 4: ['สี่', 'sìi'], 5: ['ห้า', 'hâa'], 6: ['หก', 'hòk'],
+  7: ['เจ็ด', 'jèt'], 8: ['แปด', 'bpɛ̀ɛt'], 9: ['เก้า', 'gâao'], 10: ['สิบ', 'sìp'], 11: ['สิบเอ็ด', 'sìp-èt'] };
+const TB_WORDS = [['ตี', 'dtii'], ['บ่าย', 'bàai'], ['โมง', 'mooŋ'], ['เช้า', 'cháao'], ['เย็น', 'yen'], ['ทุ่ม', 'thûm'], ['เที่ยง', 'thîaŋ'], ['เที่ยงคืน', 'thîaŋ-khʉʉn']];
+const TB_ROM = {};
+Object.values(TB_NUMS).forEach(([t, r]) => { TB_ROM[t] = r; });
+TB_WORDS.forEach(([t, r]) => { TB_ROM[t] = r; });
+const TB_NUM_VALUE = {};
+Object.entries(TB_NUMS).forEach(([n, [t]]) => { TB_NUM_VALUE[t] = +n; });
+
+const TB_BLOCKS = [
+  { id: 'midnight', th: 'เที่ยงคืน', r: 'thîaŋ-khʉʉn', en: 'midnight', range: '12 am', hours: [0], color: '#9a9a9a',
+    pattern: 'just <span class="th">เที่ยงคืน</span>, no number' },
+  { id: 'tii', th: 'ตี', r: 'dtii', en: 'after midnight', range: '1–5 am', hours: [1, 2, 3, 4, 5], color: '#c8a0e0',
+    pattern: '<span class="th">ตี</span> + number (ตี comes first)', count: 'Count from 1 am: 1 am = 1, 2 am = 2, up to 5 am = 5.' },
+  { id: 'chao', th: 'โมงเช้า', r: 'mooŋ cháao', en: 'morning', range: '6–8 am', hours: [6, 7, 8], color: '#ff9966',
+    pattern: 'number + <span class="th">โมงเช้า</span>', count: 'Use the clock number: 6, 7 or 8.' },
+  { id: 'sai', th: 'โมง (สาย)', r: 'mooŋ (săai)', en: 'late morning', range: '9–11 am', hours: [9, 10, 11], color: '#d4a843',
+    pattern: 'number + <span class="th">โมง</span> (adding เช้า is fine too)', count: 'Use the clock number: 9, 10 or 11.' },
+  { id: 'noon', th: 'เที่ยง', r: 'thîaŋ', en: 'noon', range: '12 pm', hours: [12], color: '#f7f7f2',
+    pattern: 'just <span class="th">เที่ยง</span>, no number' },
+  { id: 'bai', th: 'บ่าย', r: 'bàai', en: 'afternoon', range: '1–3 pm', hours: [13, 14, 15], color: '#c8ff00',
+    pattern: '<span class="th">บ่าย</span> + number + <span class="th">โมง</span> (บ่าย comes first)', count: 'Use the pm number: 2 pm = บ่ายสอง. 1 pm is just บ่ายโมง.' },
+  { id: 'yen', th: 'โมงเย็น', r: 'mooŋ yen', en: 'evening', range: '4–6 pm', hours: [16, 17, 18], color: '#ff6f61',
+    pattern: 'number + <span class="th">โมงเย็น</span>', count: 'Use the pm number: 4, 5 or 6.' },
+  { id: 'thum', th: 'ทุ่ม', r: 'thûm', en: 'night', range: '7–11 pm', hours: [19, 20, 21, 22, 23], color: '#7eb8d4',
+    pattern: 'number + <span class="th">ทุ่ม</span>', count: 'Count from 7 pm: 7 pm = 1, 8 pm = 2, up to 11 pm = 5.' },
+];
+const TB_BLOCK_BY_ID = Object.fromEntries(TB_BLOCKS.map(b => [b.id, b]));
+function tbBlockOf(h) { return TB_BLOCKS.find(b => b.hours.includes(h)); }
+function tbNumFor(h) {
+  const b = tbBlockOf(h).id;
+  if (b === 'bai' || b === 'yen') return h - 12;
+  if (b === 'thum') return h - 18;
+  if (b === 'noon' || b === 'midnight') return null;
+  return h;
+}
+function tbAnswers(h) {
+  const N = n => TB_NUMS[n][0];
+  const b = tbBlockOf(h).id, n = tbNumFor(h);
+  if (b === 'midnight') return [['เที่ยงคืน'], ['หก', 'ทุ่ม']];
+  if (b === 'noon') return [['เที่ยง']];
+  if (b === 'tii') return [['ตี', N(n)]];
+  if (b === 'chao') return [[N(n), 'โมง', 'เช้า']];
+  if (b === 'sai') return [[N(n), 'โมง'], [N(n), 'โมง', 'เช้า']];
+  if (b === 'bai') return n === 1 ? [['บ่าย', 'โมง'], ['บ่าย', 'หนึ่ง', 'โมง']] : [['บ่าย', N(n), 'โมง'], ['บ่าย', N(n)]];
+  if (b === 'yen') return h === 16 ? [[N(n), 'โมง', 'เย็น'], ['บ่าย', 'สี่', 'โมง']] : [[N(n), 'โมง', 'เย็น']];
+  return n === 1 ? [['หนึ่ง', 'ทุ่ม'], ['ทุ่ม', 'หนึ่ง']] : [[N(n), 'ทุ่ม']];
+}
+function tbRomOf(tokens) { return tokens.map(t => TB_ROM[t] || t).join(' '); }
+function tbClock(h) { const h12 = h % 12 === 0 ? 12 : h % 12; return { h12, ampm: h < 12 ? 'am' : 'pm' }; }
+function tbEnglish(h) {
+  if (h === 0) return 'midnight';
+  if (h === 12) return 'noon';
+  const c = tbClock(h); return c.h12 + ' ' + c.ampm;
+}
+
+// ---------- state ----------
+let tbState = { level: 0, rom: true, blocks: TB_BLOCKS.map(b => b.id), total: 0, correct: 0, okHours: [] };
+try { Object.assign(tbState, JSON.parse(localStorage.getItem(TB_KEY) || '{}')); } catch (e) {}
+if (!Array.isArray(tbState.blocks) || !tbState.blocks.length) tbState.blocks = TB_BLOCKS.map(b => b.id);
+if (!Array.isArray(tbState.okHours)) tbState.okHours = [];
+function tbSave() { try { localStorage.setItem(TB_KEY, JSON.stringify(tbState)); } catch (e) {} }
+const TB_LEVELS = ['Full', 'Labels', 'Colors', 'Off'];
+const TB_FADE_STREAK = 8;
+let tb = { hour: null, tokens: [], checked: false, levelStreak: 0, sessTotal: 0, sessOk: 0, streak: 0, lastOk: false };
+
+function tbEnter() {
+  currentDeck = 'time';
+  tbRenderSettings();
+  tbRenderTiles();
+  if (tb.hour === null || tb.checked) tbNext(); else tbRender();
+  showView('view-time');
+  window.scrollTo(0, 0);
+}
+
+function tbPickHour() {
+  const pool = TB_BLOCKS.filter(b => tbState.blocks.includes(b.id)).flatMap(b => b.hours);
+  const choices = pool.length > 1 ? pool.filter(h => h !== tb.hour) : pool;
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+function tbNext() {
+  tb.hour = tbPickHour();
+  tb.tokens = [];
+  tb.checked = false;
+  tbRender();
+}
+
+function tbAdd(t) {
+  if (tb.checked) return;
+  if (tb.tokens.length >= 4) return;
+  tb.tokens.push(t);
+  tbRender();
+}
+function tbRemoveAt(i) { if (tb.checked) return; tb.tokens.splice(i, 1); tbRender(); }
+function tbUndo() { if (tb.checked) return; tb.tokens.pop(); tbRender(); }
+function tbClear() { if (tb.checked) return; tb.tokens = []; tbRender(); }
+
+function tbTileHtml(t, cls, onclick, title) {
+  return '<button class="tb-tile ' + cls + '" data-t="' + escHtml(t) + '" onclick="' + onclick + '"' + (title ? ' title="' + escHtml(title) + '"' : '') + '>' +
+    '<span class="tb-th">' + escHtml(t) + '</span><span class="tb-rom">' + escHtml(TB_ROM[t] || '') + '</span></button>';
+}
+function tbRenderTiles() {
+  document.getElementById('tb-word-tiles').innerHTML = TB_WORDS.map(([t]) => tbTileHtml(t, 'word', 'tbAdd(this.dataset.t)')).join('');
+  document.getElementById('tb-num-tiles').innerHTML = Object.keys(TB_NUMS).map(n => tbTileHtml(TB_NUMS[n][0], 'num', 'tbAdd(this.dataset.t)', n)).join('');
+}
+
+function tbRender() {
+  const c = tbClock(tb.hour);
+  document.getElementById('tb-time').innerHTML = c.h12 + ':00<small>' + c.ampm.toUpperCase() + '</small>';
+  document.getElementById('tb-time-sub').textContent = String(tb.hour).padStart(2, '0') + ':00';
+  const ans = document.getElementById('tb-answer');
+  ans.classList.toggle('empty', !tb.tokens.length);
+  ans.innerHTML = tb.tokens.map((t, i) => tbTileHtml(t, 'placed' + (TB_NUM_VALUE[t] ? ' num' : ' word'), 'tbRemoveAt(' + i + ')', tb.checked ? '' : 'Remove')).join('');
+  document.getElementById('view-time').classList.toggle('no-rom', !tbState.rom);
+  document.querySelectorAll('#tb-word-tiles .tb-tile, #tb-num-tiles .tb-tile').forEach(b => { b.disabled = tb.checked; });
+  document.getElementById('tb-check-btn').hidden = tb.checked;
+  document.getElementById('tb-check-btn').disabled = !tb.tokens.length;
+  document.getElementById('tb-next-btn').hidden = !tb.checked;
+  document.getElementById('tb-undo-btn').disabled = tb.checked || !tb.tokens.length;
+  document.getElementById('tb-clear-btn').disabled = tb.checked || !tb.tokens.length;
+  const card = document.getElementById('tb-card');
+  card.classList.toggle('ok', tb.checked && tb.lastOk);
+  card.classList.toggle('bad', tb.checked && !tb.lastOk);
+  if (!tb.checked) { const fb = document.getElementById('tb-feedback'); fb.hidden = true; fb.innerHTML = ''; }
+  const sc = document.getElementById('tb-score');
+  sc.innerHTML = tb.sessTotal ? '&#10003; <b>' + tb.sessOk + '</b> / ' + tb.sessTotal + (tb.streak > 1 ? ' &middot; streak <b>' + tb.streak + '</b>' : '') : '';
+  tbRenderWheel();
+}
+
+// Which block did the user's tiles point at?
+function tbUserBlock(tokens) {
+  const has = t => tokens.includes(t);
+  const found = [];
+  if (has('เที่ยงคืน')) found.push('midnight');
+  if (has('ตี')) found.push('tii');
+  if (has('ทุ่ม')) found.push('thum');
+  if (has('บ่าย')) found.push('bai');
+  if (has('เย็น')) found.push('yen');
+  if (has('เช้า')) found.push('chao');
+  if (has('เที่ยง')) found.push('noon');
+  if (!found.length && has('โมง')) found.push('sai');
+  if (found.length > 1) return 'mixed';
+  return found[0] || null;
+}
+
+function tbExplain(h, tokens) {
+  const tb0 = tbBlockOf(h), n = tbNumFor(h), en0 = tbEnglish(h), en = en0.charAt(0).toUpperCase() + en0.slice(1);
+  let ub = tbUserBlock(tokens);
+  if (ub === 'chao' && tb0.id === 'sai') ub = 'sai';  // สิบโมงเช้า is fine for 9-11
+  const nums = tokens.filter(t => TB_NUM_VALUE[t]).map(t => TB_NUM_VALUE[t]);
+  const blockName = b => '<span class="th">' + b.th + '</span> (' + b.en + ', ' + b.range + ')';
+  if (!ub) return { kind: 'block', why: 'You need a time-of-day word, not just a number. ' + en + ' is in the ' + blockName(tb0) + ' block: ' + tb0.pattern + '.' };
+  if (ub === 'mixed') return { kind: 'block', why: 'Use only one time-of-day word. ' + en + ' is in the ' + blockName(tb0) + ' block: ' + tb0.pattern + '.' };
+  if (ub !== tb0.id) {
+    if (tb0.id === 'chao' && ub === 'sai') return { kind: 'block', why: 'So close! 6–8 am need <span class="th">เช้า</span>: ' + tb0.pattern + '. Plain <span class="th">โมง</span> is for 9–11 am (<span class="th">สาย</span>).' };
+    const u = TB_BLOCK_BY_ID[ub];
+    return { kind: 'block', why: 'Wrong block. ' + en + ' is in the ' + blockName(tb0) + ' block, not ' + blockName(u) + '. Pattern: ' + tb0.pattern + '.' };
+  }
+  if (n === null) {
+    if (nums.length) return { kind: 'number', why: 'Right word, but ' + blockName(tb0) + ' takes no number.' };
+    return { kind: 'order', why: 'Right word, but there are extra pieces. It\'s ' + tb0.pattern + '.' };
+  }
+  if (tb0.id === 'bai' && n === 1 && !nums.length) return { kind: 'order', why: '1 pm is <span class="th">บ่ายโมง</span>: บ่าย + โมง.' };
+  if (nums.length !== 1 || nums[0] !== n) {
+    return { kind: 'number', why: 'Right block, wrong number. ' + tb0.count + ' So ' + en + ' = <span class="th">' + TB_NUMS[n][0] + '</span> (' + TB_NUMS[n][1] + ').' };
+  }
+  return { kind: 'order', why: 'Right block and right number, but the pieces are out of order or one is missing. Pattern: ' + tb0.pattern + '.' };
+}
+
+function tbCheck() {
+  if (tb.checked || !tb.tokens.length) return;
+  const h = tb.hour;
+  const answers = tbAnswers(h);
+  const key = tb.tokens.join('|');
+  const ok = answers.some(a => a.join('|') === key);
+  tb.checked = true; tb.lastOk = ok;
+  tb.sessTotal++; tbState.total++;
+  if (ok) {
+    tb.sessOk++; tbState.correct++; tb.streak++;
+    if (!tbState.okHours.includes(h)) tbState.okHours.push(h);
+    tb.levelStreak++;
+  } else { tb.streak = 0; tb.levelStreak = 0; }
+  let fadeNote = '';
+  if (ok && tb.levelStreak >= TB_FADE_STREAK && tbState.level < 3) {
+    tbState.level++; tb.levelStreak = 0;
+    fadeNote = TB_FADE_STREAK + ' in a row! The wheel fades to: ' + TB_LEVELS[tbState.level];
+  }
+  tbSave();
+  const canon = answers[0];
+  const shown = ok ? tb.tokens : canon;
+  const others = answers.filter(a => a.join('|') !== shown.join('|'));
+  const fb = document.getElementById('tb-feedback');
+  let html = '<div class="tb-fb-head ' + (ok ? 'ok">&#10003; Correct' : 'bad">&#10007; Not quite') + '</div>' +
+    '<div class="tb-fb-answer"><span class="tb-fb-th">' + escHtml(shown.join('')) + '</span><span class="tb-fb-rom">' + escHtml(tbRomOf(shown)) + '</span>' +
+    '<button class="qz-play" onclick="speakCluster(\'' + shown.join('') + '\')">&#9654; Play</button>' +
+    (ok ? '' : '<button class="qz-play" onclick="speakCluster(\'' + tb.tokens.join('') + '\')">&#9654; Yours</button>') + '</div>';
+  const b = tbBlockOf(h);
+  if (ok) html += '<div class="tb-fb-why">' + tbEnglish(h) + ' &rarr; ' + '<span class="th">' + b.th + '</span> block (' + b.en + ', ' + b.range + ')</div>';
+  else html += '<div class="tb-fb-why">' + tbExplain(h, tb.tokens).why + '</div>';
+  if (others.length) html += '<div class="tb-fb-also">Also OK: ' + others.map(a => '<span class="th">' + escHtml(a.join('')) + '</span> ' + escHtml(tbRomOf(a))).join(' &middot; ') + '</div>';
+  fb.innerHTML = html;
+  fb.hidden = false;
+  if (ok) speakCluster(shown.join(''));
+  tbRender();
+  document.getElementById('tb-wheel-note').textContent = fadeNote;
+  if (fadeNote) tbRenderSettings();
+}
+
+function tbPlay() { if (tb.checked) speakCluster((tb.lastOk ? tb.tokens : tbAnswers(tb.hour)[0]).join('')); }
+
+// ---------- settings ----------
+function tbSetLevel(i) { tbState.level = i; tb.levelStreak = 0; tbSave(); tbRenderSettings(); tbRender(); document.getElementById('tb-wheel-note').textContent = ''; }
+function tbToggleRom() { tbState.rom = !tbState.rom; tbSave(); tbRenderSettings(); tbRender(); }
+function tbToggleBlock(id) {
+  const on = tbState.blocks.includes(id);
+  if (on && tbState.blocks.length === 1) return;  // keep at least one
+  tbState.blocks = on ? tbState.blocks.filter(x => x !== id) : TB_BLOCKS.map(b => b.id).filter(x => x === id || tbState.blocks.includes(x));
+  tbSave(); tbRenderSettings();
+  if (!tbState.blocks.includes(tbBlockOf(tb.hour).id) && !tb.checked) tbNext();
+}
+function tbAllBlocks() { tbState.blocks = TB_BLOCKS.map(b => b.id); tbSave(); tbRenderSettings(); }
+function tbRenderSettings() {
+  document.getElementById('tb-wheel-levels').innerHTML = TB_LEVELS.map((l, i) =>
+    '<button class="cat-btn' + (tbState.level === i ? ' active' : '') + '" onclick="tbSetLevel(' + i + ')">' + l + '</button>').join(' ');
+  document.getElementById('tb-rom-btn').classList.toggle('active', tbState.rom);
+  const all = tbState.blocks.length === TB_BLOCKS.length;
+  document.getElementById('tb-blocks').innerHTML = '<span class="tb-set-label">Practice</span>' +
+    '<button class="cat-btn' + (all ? ' active' : '') + '" onclick="tbAllBlocks()">All</button>' +
+    TB_BLOCKS.map(b => '<button class="cat-btn' + (!all && tbState.blocks.includes(b.id) ? ' active' : '') + '" onclick="tbToggleBlock(\'' + b.id + '\')" title="' + b.en + ', ' + b.range + '">' + b.th + '</button>').join('');
+  document.getElementById('tb-layout').classList.toggle('no-wheel', tbState.level === 3);
+}
+
+// ---------- the day wheel ----------
+// 24-hour ring: noon at the top, midnight at the bottom, mornings on the left, pm on the right.
+function tbRenderWheel() {
+  const el = document.getElementById('tb-wheel');
+  if (!el) return;
+  const lvl = tbState.level;
+  if (lvl === 3) { el.innerHTML = ''; return; }
+  const R1 = 92, R2 = 140, pt = (r, deg) => { const a = deg * Math.PI / 180; return [r * Math.sin(a), -r * Math.cos(a)]; };
+  const f = v => v.toFixed(1);
+  let s = '<svg viewBox="-215 -215 430 430" xmlns="http://www.w3.org/2000/svg">';
+  for (let h = 0; h < 24; h++) {
+    const b = tbBlockOf(h), mid = (h - 12) * 15, a0 = mid - 7.5, a1 = mid + 7.5;
+    const [x0, y0] = pt(R2, a0), [x1, y1] = pt(R2, a1), [x2, y2] = pt(R1, a1), [x3, y3] = pt(R1, a0);
+    const hit = tb.checked && h === tb.hour;
+    s += '<path class="tb-seg' + (hit ? ' hit' : '') + '" d="M' + f(x0) + ' ' + f(y0) + ' A' + R2 + ' ' + R2 + ' 0 0 1 ' + f(x1) + ' ' + f(y1) +
+      ' L' + f(x2) + ' ' + f(y2) + ' A' + R1 + ' ' + R1 + ' 0 0 0 ' + f(x3) + ' ' + f(y3) + ' Z" fill="' + b.color + '" fill-opacity="' + (hit ? 0.95 : 0.55) + '" stroke="#000" stroke-width="1.5"/>';
+    const c = tbClock(h), n = tbNumFor(h);
+    if (lvl === 0 && n !== null && n !== c.h12) {
+      const [hx, hy] = pt(R1 + 15, mid), [nx, ny] = pt(R2 - 15, mid);
+      s += '<text x="' + f(hx) + '" y="' + f(hy) + '" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="10" fill="#000" fill-opacity="0.6">' + c.h12 + '</text>';
+      s += '<text x="' + f(nx) + '" y="' + f(ny) + '" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="700" fill="#000">' + n + '</text>';
+    } else {
+      const [hx, hy] = pt((R1 + R2) / 2, mid);
+      s += '<text x="' + f(hx) + '" y="' + f(hy) + '" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="12" fill="#000" fill-opacity="0.7">' + c.h12 + '</text>';
+    }
+  }
+  if (lvl <= 1) {
+    TB_BLOCKS.forEach(b => {
+      const mid = (b.hours.reduce((x, y) => x + y, 0) / b.hours.length - 12) * 15;
+      const [lx, ly] = pt(R2 + 38, mid);
+      s += '<text x="' + f(lx) + '" y="' + f(ly - 5) + '" text-anchor="middle" font-family="Niramit, serif" font-size="17" fill="' + b.color + '">' + b.th + '</text>';
+      if (tbState.rom) s += '<text x="' + f(lx) + '" y="' + f(ly + 11) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#7a7a7a">' + b.r + '</text>';
+    });
+  }
+  s += '<line x1="0" y1="-70" x2="0" y2="70" stroke="#262626" stroke-width="1"/>' +
+    '<text x="-34" y="0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="13" fill="#7a7a7a">AM</text>' +
+    '<text x="34" y="0" text-anchor="middle" dominant-baseline="central" font-family="IBM Plex Mono, monospace" font-size="13" fill="#7a7a7a">PM</text>' +
+    '<text x="0" y="-48" text-anchor="middle" font-size="18">&#9728;&#65039;</text>' +
+    '<text x="0" y="60" text-anchor="middle" font-size="18">&#127769;</text>';
+  s += '</svg>';
+  el.innerHTML = s;
+}
+
+// ---------- home tile ----------
+function tbRenderHome() {
+  const n = tbState.okHours.length;
+  const fill = document.getElementById('home-progress-time');
+  if (fill) fill.style.width = (n / 24 * 100) + '%';
+  const lab = document.getElementById('home-progress-label-time');
+  if (lab) lab.innerHTML = tbState.total ? '<b>' + n + '</b> / 24 hours nailed' : 'Not started';
+}
+{
+  const _rhs = renderHomeStats;
+  renderHomeStats = function () { _rhs.apply(this, arguments); tbRenderHome(); };
+}
+tbRenderHome();
+
+document.addEventListener('keydown', e => {
+  if (e === navEvt || currentDeck !== 'time') return;
+  if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Enter') { e.preventDefault(); if (tb.checked) tbNext(); else tbCheck(); return; }
+  if (e.key === 'Backspace') { e.preventDefault(); tbUndo(); return; }
+  if (e.key === 'Escape') { e.preventDefault(); goHome(); return; }
+  if (e.key === 'p' || e.key === 'P') { e.preventDefault(); tbPlay(); return; }
+  if (e.key === 'w' || e.key === 'W') { e.preventDefault(); tbSetLevel((tbState.level + 1) % 4); return; }
+});
 </script>
 
 <!-- ============ STUDY SESSION BAR + MODAL (v0.26) ============ -->
