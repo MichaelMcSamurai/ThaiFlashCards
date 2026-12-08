@@ -1877,7 +1877,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.38</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.39</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -3013,7 +3013,7 @@ const phrasesData = [
   { thai: "หกสิบ", clusters: ["หก", "สิบ"], phonetic: "hòk-sìp", english: "Sixty (60)", usage: "Cardinal number", category: "Numbers" },
   { thai: "หกสิบห้า", clusters: ["หก", "สิบ", "ห้า"], phonetic: "hòk-sìp-hâa", english: "Sixty Five (65)", usage: "Cardinal number", category: "Numbers" },
   { thai: "มา", clusters: ["มา"], phonetic: "maa", english: "Come / To come", usage: "มาจากไหน = where do you come from?", category: "Transport" },
-  { thai: "เลี้ยวซ้าย", clusters: ["เลี้ยว", "ซ้าย"], phonetic: "líaw sái", english: "Turn left", usage: "Giving/getting directions", category: "Transport" },
+  { thai: "เลี้ยวซ้าย", clusters: ["เลี้ยว", "ซ้าย"], phonetic: "líaw sáai", english: "Turn left", usage: "Giving/getting directions", category: "Transport" },
   { thai: "ขอทางหน่อยครับ", clusters: ["ขอ", "ทาง", "หน่อย", "ครับ"], phonetic: "khɔ̆ɔ thaaŋ nɔ̀ɔy (khráp)", english: "Excuse me, coming through", usage: "Literally \"request the way a little\" — squeezing past people, e.g. on the BTS", category: "Transport" },
   { thai: "ป้ายทะเบียน", clusters: ["ป้าย", "ทะ", "เบียน"], phonetic: "bpâai thá-bian", english: "License plate", usage: "ป้าย (sign/plate) + ทะเบียน (registration)", category: "Transport" },
   { thai: "ป้ายหน้า", clusters: ["ป้าย", "หน้า"], phonetic: "bpâai nâa", english: "Next stop", usage: "Heard in bus and BTS announcements. ป้าย = stop/sign, หน้า = next/front", category: "Transport", alsoCategory: "Transit Announcements" },
@@ -3656,7 +3656,7 @@ const phrasesData = [
   { thai: "จิ้งจก", clusters: ["จิ้ง", "จก"], phonetic: "jîŋ-jòk", english: "House gecko", category: "Land Animals" },
   { thai: "ตุ๊กแก", clusters: ["ตุ๊ก", "แก"], phonetic: "dtúk-gɛɛ", english: "Tokay gecko", category: "Land Animals" },
   { thai: "ฉัน", clusters: ["ฉัน"], phonetic: "chăn", english: "I / me (women, polite)", category: "Polite Speech" },
-  { thai: "ยุ่ง", clusters: ["ยุ่ง"], phonetic: "yûŋ", english: "To meddle / be nosy", category: "Polite Speech" },
+  { thai: "ยุ่ง", clusters: ["ยุ่ง"], phonetic: "yûŋ", english: "Busy (also: to meddle / be nosy)", category: "Polite Speech" },
   { thai: "โกหก", clusters: ["โก", "หก"], phonetic: "goo-hòk", english: "To lie", category: "Polite Speech" },
   { thai: "อิ่มมากค่ะตอนนี้", clusters: ["อิ่ม", "มาก", "ค่ะ", "ตอน", "นี้"], phonetic: "ìm mâak khâ dtɔɔn-níi", english: "I'm really full right now (polite way to decline food)", category: "Polite Speech" },
   { thai: "เอาไว้ก่อนนะ", clusters: ["เอา", "ไว้", "ก่อน", "นะ"], phonetic: "ao wái gɔ̀ɔn ná", english: "Maybe later / let's leave it for now (a friendly \"not now\")", category: "Polite Speech" },
@@ -3840,6 +3840,22 @@ const phrasesData = [
   { thai: "รับอะไรเพิ่มอีกไหม", clusters: ["รับ", "อะ", "ไร", "เพิ่ม", "อีก", "ไหม"], phonetic: "ráp à-rai phə̂əm ìik măi", english: "What else would you like to order?", usage: "Tutor sheet (Dec 2026). เพิ่ม = to add, more", category: "Food" },
   { thai: "ช้อนส้อม", clusters: ["ช้อน", "ส้อม"], phonetic: "chɔ́ɔn sɔ̂ɔm", english: "Spoon and fork", usage: "Tutor sheet (Dec 2026). Thais eat with spoon + fork, not knife + fork", category: "Kitchen", alsoCategory: "Food" },
   { thai: "จาม", clusters: ["จาม"], phonetic: "jaam", english: "To sneeze", usage: "Tutor sheet (Dec 2026). Don't mix up with ชาม (chaam, bowl) or จาน (jaan, plate)", category: "Feeling Unwell / Bad Day" },
+  // v0.39: Saturday tutor whiteboards, Dec 5 2026 (saved set "Tutor 12.5.2026")
+  { thai: "ข้อเท้า", clusters: ["ข้อ", "เท้า"], phonetic: "khɔ̂ɔ-tháao", english: "Ankle", usage: "Tutor 12.5.2026. ข้อ = joint, เท้า = foot", category: "Body" },
+  { thai: "เจ็บข้อเท้า", clusters: ["เจ็บ", "ข้อ", "เท้า"], phonetic: "jèp khɔ̂ɔ-tháao", english: "My ankle hurts (ankle pain)", usage: "Tutor 12.5.2026. เจ็บ = sharp pain / injury; ปวด = dull ache (ปวดหัว)", category: "Feeling Unwell / Bad Day", alsoCategory: "Body" },
+  { thai: "พฤหัส", clusters: ["พฤ", "หัส"], phonetic: "phá-rʉ́-hàt", english: "Thursday (short, everyday form)", usage: "Tutor 12.5.2026. Short for วันพฤหัสบดี", category: "Days" },
+  { thai: "สัปดาห์", clusters: ["สัป", "ดาห์"], phonetic: "sàp-daa", english: "Week (a bit more formal than อาทิตย์)", usage: "Tutor 12.5.2026", category: "Days" },
+  { thai: "ที่แล้ว", clusters: ["ที่", "แล้ว"], phonetic: "thîi-lɛ́ɛw", english: "Last (week / month / year)", usage: "Tutor 12.5.2026. Goes after the time word; the opposite is หน้า (next)", category: "Days" },
+  { thai: "อาทิตย์ที่แล้ว", clusters: ["อา", "ทิตย์", "ที่", "แล้ว"], phonetic: "aa-thít thîi-lɛ́ɛw", english: "Last week", usage: "Tutor 12.5.2026. Here อาทิตย์ means week, not Sunday. Same as สัปดาห์ที่แล้ว", category: "Days" },
+  { thai: "สัปดาห์ที่แล้ว", clusters: ["สัป", "ดาห์", "ที่", "แล้ว"], phonetic: "sàp-daa thîi-lɛ́ɛw", english: "Last week (a bit more formal)", usage: "Tutor 12.5.2026. Same as อาทิตย์ที่แล้ว", category: "Days" },
+  { thai: "อาทิตย์หน้า", clusters: ["อา", "ทิตย์", "หน้า"], phonetic: "aa-thít nâa", english: "Next week", usage: "Tutor 12.5.2026. Here อาทิตย์ means week, not Sunday", category: "Days" },
+  { thai: "สัปดาห์หน้า", clusters: ["สัป", "ดาห์", "หน้า"], phonetic: "sàp-daa nâa", english: "Next week (a bit more formal)", usage: "Tutor 12.5.2026. Same as อาทิตย์หน้า", category: "Days" },
+  { thai: "มีประโยชน์", clusters: ["มี", "ประ", "โยชน์"], phonetic: "mii bprà-yòot", english: "Useful (literally \"has benefit\")", usage: "Tutor 12.5.2026", category: "Common Adjectives" },
+  { thai: "กินแล้ว", clusters: ["กิน", "แล้ว"], phonetic: "gin lɛ́ɛw", english: "I've eaten already (yes)", usage: "Tutor 12.5.2026. Answer to กินข้าวหรือยัง", category: "Greetings" },
+  { thai: "ยังไม่กิน", clusters: ["ยัง", "ไม่", "กิน"], phonetic: "yaŋ mâi gin", english: "Not yet (haven't eaten yet)", usage: "Tutor 12.5.2026. Answer to กินข้าวหรือยัง", category: "Greetings" },
+  { thai: "เป็นยังไงบ้าง", clusters: ["เป็น", "ยัง", "ไง", "บ้าง"], phonetic: "bpen yaŋ-ŋai bâaŋ", english: "How are you? / How have you been?", usage: "Tutor 12.5.2026. Short, casual version: เป็นไงบ้าง", category: "Greetings" },
+  { thai: "เหนื่อยนิดหน่อย", clusters: ["เหนื่อย", "นิด", "หน่อย"], phonetic: "nʉ̀ay nít-nɔ̀y", english: "A little tired", usage: "Tutor 12.5.2026. Answer to เป็นยังไงบ้าง", category: "Greetings", alsoCategory: "Emotions" },
+  { thai: "ยุ่งมาก", clusters: ["ยุ่ง", "มาก"], phonetic: "yûŋ mâak", english: "Very busy", usage: "Tutor 12.5.2026. Answer to เป็นยังไงบ้าง", category: "Greetings" },
   { thai: "ทรัพย์", clusters: ["ทรัพย์"], phonetic: "sáp", english: "Wealth / property (ทร sounds like ซ)", category: "Money" },
   { thai: "โอนเงิน", clusters: ["โอน", "เงิน"], phonetic: "oon ŋən", english: "Transfer money", category: "Money" },
   { thai: "เติมเงิน", clusters: ["เติม", "เงิน"], phonetic: "dtəəm ŋən", english: "Top up", category: "Money" },
@@ -5093,7 +5109,7 @@ const languageClassData = [
   { thai: "วันจันทร์", clusters: ["วัน", "จันทร์"], phonetic: "wan-jan", english: "Monday", category: "Days", cls: "Class 11" },
   { thai: "วันอังคาร", clusters: ["วัน", "อัง", "คาร"], phonetic: "wan-aŋ-khaan", english: "Tuesday", category: "Days", cls: "Class 11" },
   { thai: "วันพุธ", clusters: ["วัน", "พุธ"], phonetic: "wan-phút", english: "Wednesday", category: "Days", cls: "Class 11" },
-  { thai: "วันพฤหัสบดี", clusters: ["วัน", "พฤ", "หัส", "บดี"], phonetic: "wan-phá-rú-hàt", english: "Thursday", category: "Days", cls: "Class 11" },
+  { thai: "วันพฤหัสบดี", clusters: ["วัน", "พฤ", "หัส", "บดี"], phonetic: "wan-phá-rú-hàt", english: "Thursday", usage: "Everyday short form: พฤหัส", category: "Days", cls: "Class 11" },
   { thai: "วันศุกร์", clusters: ["วัน", "ศุกร์"], phonetic: "wan-sùk", english: "Friday", category: "Days", cls: "Class 11" },
   { thai: "วันเสาร์", clusters: ["วัน", "เสาร์"], phonetic: "wan-săo", english: "Saturday", category: "Days", cls: "Class 11" },
   { thai: "วันอาทิตย์", clusters: ["วัน", "อา", "ทิตย์"], phonetic: "wan-aa-thít", english: "Sunday", category: "Days", cls: "Class 11" },
@@ -6883,6 +6899,43 @@ let setDeleteArmed = null;  // { name, timer }
 function saveSets() { try { localStorage.setItem(SETS_KEY, JSON.stringify(savedSets)); } catch (e) {} }
 function setCards(set) { return set.ids.map(id => speakingById.get(id)).filter(Boolean); }
 function findSet(name) { return savedSets.find(x => x.name.toLowerCase() === String(name).toLowerCase()); }
+
+// ---------- BUILT-IN SETS (v0.39): tutor sessions added by Claude ----------
+// Each one shows up in Saved sets once. Delete it and it stays deleted.
+// Cards are listed by their Thai; the first Speaking card with that Thai is used.
+const BUILTIN_SETS = [
+  { name: 'Tutor 12.5.2026', thai: [
+    'เลี้ยวซ้าย', 'เลี้ยวขวา', 'เลี้ยวซ้ายแล้ว',
+    'เจ็บ', 'ข้อเท้า', 'เจ็บข้อเท้า', 'ปวด', 'ปวดหัว',
+    'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'พฤหัส', 'วันศุกร์', 'วันเสาร์', 'วันอาทิตย์',
+    'อาทิตย์', 'สัปดาห์', 'ที่แล้ว', 'หน้า', 'อาทิตย์ที่แล้ว', 'สัปดาห์ที่แล้ว', 'อาทิตย์หน้า', 'สัปดาห์หน้า',
+    'มีประโยชน์',
+    'กินข้าวหรือยังครับ', 'กินแล้ว', 'ยังไม่กิน',
+    'เป็นยังไงบ้าง', 'เป็นไงบ้าง', 'สบายดี', 'ก็ดี', 'เหนื่อยนิดหน่อย', 'ยุ่งมาก',
+  ] },
+];
+const SEEDED_KEY = 'thai-study-sets-seeded-v1';
+{
+  let seeded = [];
+  try { seeded = JSON.parse(localStorage.getItem(SEEDED_KEY) || '[]'); } catch (e) { seeded = []; }
+  if (!Array.isArray(seeded)) seeded = [];
+  let changed = false;
+  BUILTIN_SETS.forEach(b => {
+    if (seeded.includes(b.name)) return;
+    seeded.push(b.name);
+    if (findSet(b.name)) return;
+    const ids = [];
+    b.thai.forEach(t => {
+      const card = decks.speaking.data.find(p => p.thai === t);
+      if (card) { const id = decks.speaking.idOf(card); if (!ids.includes(id)) ids.push(id); }
+      else console.warn('Built-in set "' + b.name + '": no card for', t);
+    });
+    savedSets.unshift({ name: b.name, ids, created: Date.now() });
+    changed = true;
+  });
+  if (changed) saveSets();
+  try { localStorage.setItem(SEEDED_KEY, JSON.stringify(seeded)); } catch (e) {}
+}
 
 function defaultSetName() {
   const d = new Date();
