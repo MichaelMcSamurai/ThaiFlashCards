@@ -1890,6 +1890,9 @@
   .tb-tiles { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
   .tb-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--thai-gold); cursor: pointer; padding: 6px 10px 5px; min-width: 52px; display: inline-flex; flex-direction: column; align-items: center; transition: border-color 0.15s, transform 0.1s; }
   .tb-tile:hover { border-color: var(--accent); }
+  .tb-tile.placed { position: relative; }
+  .tb-say { position: absolute; top: -10px; right: -10px; font-size: 11px; line-height: 1; padding: 4px; border-radius: 50%; background: #2a2a2a; border: 1px solid var(--border); cursor: pointer; }
+  .tb-say:hover { background: #3a3a3a; border-color: var(--accent); }
   .tb-tile:active { transform: scale(0.96); }
   .tb-tile .tb-th { font-family: 'Niramit', serif; font-size: 24px; line-height: 1.3; }
   .tb-tile .tb-rom { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
@@ -1933,7 +1936,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.41a</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.41b</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10620,8 +10623,9 @@ function tbRemoveAt(i) { if (tb.checked) return; tb.tokens.splice(i, 1); tbRende
 function tbUndo() { if (tb.checked) return; tb.tokens.pop(); tbRender(); }
 function tbClear() { if (tb.checked) return; tb.tokens = []; tbRender(); }
 
-function tbTileHtml(t, cls, onclick, title) {
+function tbTileHtml(t, cls, onclick, title, say) {
   return '<button class="tb-tile ' + cls + '" data-t="' + escHtml(t) + '" onclick="' + onclick + '"' + (title ? ' title="' + escHtml(title) + '"' : '') + '>' +
+    (say ? '<span class="tb-say" title="Hear it" onclick="event.stopPropagation(); speakCluster(this.parentNode.dataset.t)">&#128264;</span>' : '') +
     '<span class="tb-th">' + escHtml(t) + '</span><span class="tb-rom">' + escHtml(TB_ROM[t] || '') + '</span></button>';
 }
 function tbRenderTiles() {
@@ -10637,7 +10641,7 @@ function tbRender() {
   ans.classList.toggle('empty', !tb.tokens.length);
   // once the answer is checked, Undo and Clear do nothing, so grey them out
   ['tb-undo-btn', 'tb-clear-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = tb.checked || !tb.tokens.length; });
-  ans.innerHTML = tb.tokens.map((t, i) => tbTileHtml(t, 'placed' + (TB_NUM_VALUE[t] ? ' num' : ' word'), 'tbRemoveAt(' + i + ')', tb.checked ? '' : 'Remove')).join('');
+  ans.innerHTML = tb.tokens.map((t, i) => tbTileHtml(t, 'placed' + (TB_NUM_VALUE[t] ? ' num' : ' word'), tb.checked ? 'speakCluster(this.dataset.t)' : 'tbRemoveAt(' + i + ')', tb.checked ? 'Hear it' : 'Remove', true)).join('');
   document.getElementById('view-time').classList.toggle('no-rom', !tbState.rom);
   document.querySelectorAll('#tb-word-tiles .tb-tile, #tb-num-tiles .tb-tile').forEach(b => { b.disabled = tb.checked; });
   document.getElementById('tb-check-btn').hidden = tb.checked;
