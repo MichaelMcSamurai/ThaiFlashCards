@@ -1915,6 +1915,12 @@
   .tb-fb-also .th { font-family: 'Niramit', serif; color: var(--thai-gold); font-size: 15px; }
   .tb-wheel-wrap { background: var(--card-front); border: 1px solid var(--border); border-radius: 4px; padding: 14px 12px 12px; text-align: center; }
   .tb-wheel-wrap svg { width: 100%; height: auto; display: block; }
+  #tb-hour-list { margin: 10px 4px 2px; border-top: 1px dashed var(--border); padding-top: 8px; text-align: left; }
+  .tb-hr { display: grid; grid-template-columns: 74px 150px 1fr; align-items: baseline; padding: 1px 6px; border-radius: 3px; cursor: pointer; }
+  .tb-hr:hover { background: rgba(255,255,255,.06); }
+  .tb-hr .en { font-family: 'IBM Plex Mono', monospace; font-size: 12px; opacity: .8; }
+  .tb-hr .th { font-family: 'Niramit', serif; font-size: 17px; }
+  .tb-hr .rm { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; opacity: .75; }
   .tb-wheel-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
   .tb-wheel-note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--thai-gold); min-height: 15px; margin-top: 6px; }
   .tb-seg { transition: opacity 0.2s; }
@@ -1936,7 +1942,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.41c</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.42</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -2422,6 +2428,7 @@
       <div class="tb-wheel-title">Day wheel &middot; noon on top, midnight at the bottom</div>
       <div id="tb-wheel"></div>
       <div class="tb-wheel-note" id="tb-wheel-note"></div>
+      <div id="tb-hour-list"></div>
     </div>
   </div>
 </div>
@@ -10814,6 +10821,16 @@ function tbRenderWheel() {
     '<text x="0" y="60" text-anchor="middle" font-size="18">&#127769;</text>';
   s += '</svg>';
   el.innerHTML = s;
+  // Full wheel: every hour written out, noon round to 11 am, in its block's color. Tap a row to hear it.
+  const list = document.getElementById('tb-hour-list');
+  if (lvl !== 0) { list.innerHTML = ''; list.style.display = 'none'; }
+  else {
+    list.style.display = '';
+    const order = []; for (let k = 0; k < 24; k++) order.push((12 + k) % 24);
+    list.innerHTML = order.map(h => { const toks = tbAnswers(h)[0], c = tbBlockOf(h).color;
+      return '<div class="tb-hr" data-say="' + toks.join('') + '" style="color:' + c + '"><span class="en">' + tbEnglish(h) + '</span><span class="th">' + toks.join('') + '</span><span class="rm">' + (tbState.rom ? tbRomOf(toks) : '') + '</span></div>'; }).join('');
+    list.onclick = e => { const r = e.target.closest('[data-say]'); if (r) speakCluster(r.dataset.say); };
+  }
   // tap a segment to hear that hour said the Thai way
   el.onclick = e => {
     const seg = e.target.closest('[data-h]'); if (!seg) return;
