@@ -1942,7 +1942,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.42</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.42a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -6519,6 +6519,7 @@ document.addEventListener('keydown', e => { curKeyEvt = e; }, true);
 function markNav() { navEvt = curKeyEvt; }
 
 function goHome() {
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   markNav();
   currentDeck = null;
   renderHomeStats();
@@ -6529,6 +6530,8 @@ function goHome() {
 function enterDeck(deckId) {
   markNav();
   currentDeck = deckId;
+  // keep the address bar in step, so the page's URL (e.g. …/#time) can be copied and shared
+  try { history.replaceState(null, '', '#' + deckId); } catch (e) {}
 
   if (deckId === 'wordgame') {
     showView('view-wordgame');
