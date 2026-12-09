@@ -1936,7 +1936,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.41b</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.41c</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10712,7 +10712,7 @@ function tbCheck() {
     tb.levelStreak++;
   } else { tb.streak = 0; tb.levelStreak = 0; }
   let fadeNote = '';
-  if (ok && tb.levelStreak >= TB_FADE_STREAK && tbState.level < 3) {
+  if (ok && tbState.autoFade !== false && tb.levelStreak >= TB_FADE_STREAK && tbState.level < 3) {
     tbState.level++; tb.levelStreak = 0;
     fadeNote = TB_FADE_STREAK + ' in a row! The wheel fades to: ' + TB_LEVELS[tbState.level];
   }
@@ -10740,7 +10740,9 @@ function tbCheck() {
 function tbPlay() { if (tb.checked) speakCluster((tb.lastOk ? tb.tokens : tbAnswers(tb.hour)[0]).join('')); }
 
 // ---------- settings ----------
-function tbSetLevel(i) { tbState.level = i; tb.levelStreak = 0; tbSave(); tbRenderSettings(); tbRender(); document.getElementById('tb-wheel-note').textContent = ''; }
+// Picking a wheel setting yourself turns auto-fade off, so your choice stays put.
+function tbToggleAutoFade() { tbState.autoFade = tbState.autoFade === false; tb.levelStreak = 0; tbSave(); tbRenderSettings(); }
+function tbSetLevel(i) { tbState.level = i; tbState.autoFade = false; tb.levelStreak = 0; tbSave(); tbRenderSettings(); tbRender(); document.getElementById('tb-wheel-note').textContent = ''; }
 function tbToggleRom() { tbState.rom = !tbState.rom; tbSave(); tbRenderSettings(); tbRender(); }
 function tbToggleBlock(id) {
   const on = tbState.blocks.includes(id);
@@ -10752,7 +10754,8 @@ function tbToggleBlock(id) {
 function tbAllBlocks() { tbState.blocks = TB_BLOCKS.map(b => b.id); tbSave(); tbRenderSettings(); }
 function tbRenderSettings() {
   document.getElementById('tb-wheel-levels').innerHTML = TB_LEVELS.map((l, i) =>
-    '<button class="cat-btn' + (tbState.level === i ? ' active' : '') + '" onclick="tbSetLevel(' + i + ')">' + l + '</button>').join(' ');
+    '<button class="cat-btn' + (tbState.level === i ? ' active' : '') + '" onclick="tbSetLevel(' + i + ')">' + l + '</button>').join(' ') +
+    ' <button class="cat-btn' + (tbState.autoFade !== false ? ' active' : '') + '" onclick="tbToggleAutoFade()" title="Fade the wheel a step after ' + TB_FADE_STREAK + ' right in a row">Auto-fade</button>';
   document.getElementById('tb-rom-btn').classList.toggle('active', tbState.rom);
   const all = tbState.blocks.length === TB_BLOCKS.length;
   document.getElementById('tb-blocks').innerHTML = '<span class="tb-set-label">Practice</span>' +
