@@ -1888,7 +1888,7 @@
   .tb-answer.empty::before { content: 'Click the tiles to build the time in Thai'; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 1px; color: var(--muted); }
   .tb-row-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 10px 0 6px; }
   .tb-tiles { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
-  .tb-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--thai-gold); cursor: pointer; padding: 6px 10px 5px; min-width: 52px; display: inline-flex; flex-direction: column; align-items: center; transition: border-color 0.15s, transform 0.1s; }
+  .tb-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--thai-gold); cursor: pointer; padding: 6px 10px 5px; min-width: 52px; display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; transition: border-color 0.15s, transform 0.1s; }
   .tb-tile:hover { border-color: var(--accent); }
   .tb-tile.placed { position: relative; }
   .tb-say { position: absolute; top: -10px; right: -10px; font-size: 11px; line-height: 1; padding: 4px; border-radius: 50%; background: #2a2a2a; border: 1px solid var(--border); cursor: pointer; }
@@ -1900,6 +1900,11 @@
   .tb-tile.placed { border-color: var(--thai-gold); }
   .tb-tile[disabled] { opacity: 0.4; cursor: default; }
   .no-rom .tb-rom { display: none; }
+  .tb-tile .tb-ic { display: block; height: 30px; margin: -2px 0 0; }
+  .tb-tile .tb-en { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .5px; color: #b8b8b0; margin-top: 2px; }
+  /* tile hints fade along with the wheel: Full = picture + English, Labels = English, Colors/Off = none */
+  #view-time[data-lvl="1"] .tb-ic, #view-time[data-lvl="2"] .tb-ic, #view-time[data-lvl="3"] .tb-ic,
+  #view-time[data-lvl="2"] .tb-en, #view-time[data-lvl="3"] .tb-en { display: none; }
   .tb-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
   .tb-feedback { margin-top: 16px; text-align: left; border-top: 1px solid var(--border); padding-top: 14px; }
   .tb-feedback[hidden] { display: none; }
@@ -1942,7 +1947,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.42b</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.43a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -4352,7 +4357,6 @@ const phrasesData = [
   { thai: "อ้วก", clusters: ["อ้วก"], phonetic: "ûak", english: "Throw up", category: "Feeling Unwell / Bad Day" },
   { thai: "สร่างเมา", clusters: ["สร่าง", "เมา"], phonetic: "sàaŋ mao", english: "Sober up", category: "Fun / Cheers" },
   { thai: "ส้อมที่ทำจากส้ม", clusters: ["ส้อม", "ที่", "ทำ", "จาก", "ส้ม"], phonetic: "sɔ̂ɔm thîi tham jàak sôm", english: "A fork made from oranges", usage: "Michael's own tongue-twister: ส้อม (long, open sɔ̂ɔm) vs ส้ม (short, clipped sôm). ที่ = that/which, ทำจาก = made from. Bonus: ส้อมที่ทำจากส้มอร่อยไหม = Is a fork made from oranges tasty?", category: "Fun / Cheers", alsoCategory: "Food" },
-  { thai: "คุณเบรนแนนทั้งแก่ทั้งเหม็น", clusters: ["คุณ", "เบรน", "แนน", "ทั้ง", "แก่", "ทั้ง", "เหม็น"], phonetic: "khun Breen-nɛɛn tháng gɛ̀ɛ tháng mĕn", english: "Khun Brennan is both old and smelly", usage: "A very polite roast. ทั้ง…ทั้ง… = both…and…. แก่ = old (people/animals); เก่า = old (things). เหม็น = smelly/stinky.", category: "Fun / Cheers" },
   { thai: "ครูสอนซ่อนศรซ้อนกัน", clusters: ["ครู", "สอน", "ซ่อน", "ศร", "ซ้อน", "กัน"], phonetic: "khruu sɔ̌ɔn sɔ̂ɔn sɔ̌ɔn sɔ́ɔn gan", english: "The teacher teaches (how to) hide arrows stacked together", usage: "Tone tongue-twister: four sɔɔn in a row. สอน (rising) = teach, ซ่อน (falling) = hide, ศร (rising, formal) = arrow, ซ้อน (high) = stack. ส/ศ are high class (rising); ซ is low class, so ่ = falling and ้ = high", category: "Fun / Cheers" },
   { thai: "เมาค้าง", clusters: ["เมา", "ค้าง"], phonetic: "mao kháaŋ", english: "Hungover", category: "Feeling Unwell / Bad Day" },
   { thai: "โสดค่ะ", clusters: ["โสด", "ค่ะ"], phonetic: "sòot khâ", english: "I'm single.", category: "Family & Relationships" },
@@ -10564,6 +10568,9 @@ const TB_MALLET = (x, y) => '<g transform="translate(' + x.toFixed(1) + ' ' + (y
   '<path d="M9 -11 l2 -2 M11 -5 h3 M5 -12 v-3" stroke="#f7f7f2" stroke-width="1.2" stroke-linecap="round"/></g>';
 const TB_ICON = { tii: TB_MALLET, chao: TB_GONG, sai: TB_GONG, bai: TB_GONG, yen: TB_GONG, thum: TB_DRUM };
 const TB_BLOCK_BY_ID = Object.fromEntries(TB_BLOCKS.map(b => [b.id, b]));
+// hints on the word tiles: a picture (where the word comes from) and a short English meaning
+const TB_TILE_EN = { 'ตี': 'strike', 'บ่าย': 'afternoon', 'โมง': 'gong', 'เช้า': 'early', 'เย็น': 'cool', 'ทุ่ม': 'drum', 'เที่ยง': 'noon', 'เที่ยงคืน': 'midnight' };
+const TB_TILE_IC = { 'ตี': TB_MALLET, 'โมง': TB_GONG, 'ทุ่ม': TB_DRUM };
 function tbBlockOf(h) { return TB_BLOCKS.find(b => b.hours.includes(h)); }
 function tbNumFor(h) {
   const b = tbBlockOf(h).id;
@@ -10637,7 +10644,9 @@ function tbClear() { if (tb.checked) return; tb.tokens = []; tbRender(); }
 function tbTileHtml(t, cls, onclick, title, say) {
   return '<button class="tb-tile ' + cls + '" data-t="' + escHtml(t) + '" onclick="' + onclick + '"' + (title ? ' title="' + escHtml(title) + '"' : '') + '>' +
     (say ? '<span class="tb-say" title="Hear it" onclick="event.stopPropagation(); speakCluster(this.parentNode.dataset.t)">&#128264;</span>' : '') +
-    '<span class="tb-th">' + escHtml(t) + '</span><span class="tb-rom">' + escHtml(TB_ROM[t] || '') + '</span></button>';
+    (TB_TILE_IC[t] ? '<svg class="tb-ic" viewBox="-12 -11 26 24" width="34" height="30" aria-hidden="true">' + TB_TILE_IC[t](0, 0) + '</svg>' : '') +
+    '<span class="tb-th">' + escHtml(t) + '</span><span class="tb-rom">' + escHtml(TB_ROM[t] || '') + '</span>' +
+    (TB_TILE_EN[t] ? '<span class="tb-en">' + TB_TILE_EN[t] + '</span>' : '') + '</button>';
 }
 function tbRenderTiles() {
   document.getElementById('tb-word-tiles').innerHTML = TB_WORDS.map(([t]) => tbTileHtml(t, 'word', 'tbAdd(this.dataset.t)')).join('');
@@ -10654,6 +10663,7 @@ function tbRender() {
   ['tb-undo-btn', 'tb-clear-btn'].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = tb.checked || !tb.tokens.length; });
   ans.innerHTML = tb.tokens.map((t, i) => tbTileHtml(t, 'placed' + (TB_NUM_VALUE[t] ? ' num' : ' word'), tb.checked ? 'speakCluster(this.dataset.t)' : 'tbRemoveAt(' + i + ')', tb.checked ? 'Hear it' : 'Remove', true)).join('');
   document.getElementById('view-time').classList.toggle('no-rom', !tbState.rom);
+  document.getElementById('view-time').dataset.lvl = tbState.level;
   document.querySelectorAll('#tb-word-tiles .tb-tile, #tb-num-tiles .tb-tile').forEach(b => { b.disabled = tb.checked; });
   document.getElementById('tb-check-btn').hidden = tb.checked;
   document.getElementById('tb-check-btn').disabled = !tb.tokens.length;
