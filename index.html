@@ -1947,7 +1947,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.43a</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.44a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10636,6 +10636,7 @@ function tbAdd(t) {
   if (tb.tokens.length >= 4) return;
   tb.tokens.push(t);
   tbRender();
+  speakCluster(t); // hear each tile as it goes in
 }
 function tbRemoveAt(i) { if (tb.checked) return; tb.tokens.splice(i, 1); tbRender(); }
 function tbUndo() { if (tb.checked) return; tb.tokens.pop(); tbRender(); }
