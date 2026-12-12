@@ -1878,6 +1878,9 @@
   .tb-layout.no-wheel .tb-wheel-wrap { display: none; }
   .tb-score { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; color: var(--muted); }
   .tb-score b { color: var(--accent); font-weight: 500; }
+  .tb-card { position: relative; }
+  .tb-streak { position: absolute; top: 14px; right: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 1px; color: var(--muted); }
+  .tb-streak b { color: var(--accent); font-weight: 500; font-size: 15px; }
   .tb-card { max-width: none; padding: 20px 22px 22px; transition: border-color 0.2s, box-shadow 0.2s; }
   .tb-card.ok { border-color: var(--success); box-shadow: 0 0 0 3px rgba(76,175,80,0.22); }
   .tb-card.bad { border-color: var(--special-color); }
@@ -1907,7 +1910,7 @@
   /* tile hints fade along with the wheel: Full = picture + English, Labels = English, Colors/Off = none */
   #view-time[data-lvl="1"] .tb-ic, #view-time[data-lvl="2"] .tb-ic, #view-time[data-lvl="3"] .tb-ic,
   #view-time[data-lvl="2"] .tb-en, #view-time[data-lvl="3"] .tb-en { display: none; }
-  .tb-actions { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
+  .tb-actions { display: flex; gap: 10px; justify-content: center; margin: 12px 0 4px; flex-wrap: wrap; }
   .tb-feedback { margin-top: 16px; text-align: left; border-top: 1px solid var(--border); padding-top: 14px; }
   .tb-feedback[hidden] { display: none; }
   .tb-fb-head { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
@@ -1949,7 +1952,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.45a</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.46a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -2407,14 +2410,11 @@
   <div class="tb-layout" id="tb-layout">
     <div>
       <div class="la-card tb-card" id="tb-card">
+        <div class="tb-streak" id="tb-streak"></div>
         <div class="la-prompt">Say this time in Thai</div>
         <div class="tb-time" id="tb-time"></div>
         <div class="tb-time-sub" id="tb-time-sub"></div>
         <div class="tb-answer empty" id="tb-answer"></div>
-        <div class="tb-row-label">Time words</div>
-        <div class="tb-wordgrid" id="tb-word-tiles"></div>
-        <div class="tb-row-label">Numbers</div>
-        <div class="tb-tiles" id="tb-num-tiles"></div>
         <div class="tb-actions">
           <button class="btn" id="tb-undo-btn" onclick="tbUndo()">&larr; Undo</button>
           <button class="btn" id="tb-clear-btn" onclick="tbClear()">Clear</button>
@@ -2422,6 +2422,10 @@
           <button class="btn primary" id="tb-next-btn" onclick="tbNext()" hidden>Next &rarr;</button>
         </div>
         <div class="tb-feedback" id="tb-feedback" hidden></div>
+        <div class="tb-row-label">Time words</div>
+        <div class="tb-wordgrid" id="tb-word-tiles"></div>
+        <div class="tb-row-label">Numbers</div>
+        <div class="tb-tiles" id="tb-num-tiles"></div>
       </div>
       <div class="kbd-hints">
         <div class="kbd-hint"><kbd>Enter</kbd> Check / Next</div>
@@ -10682,7 +10686,8 @@ function tbRender() {
   card.classList.toggle('bad', tb.checked && !tb.lastOk);
   if (!tb.checked) { const fb = document.getElementById('tb-feedback'); fb.hidden = true; fb.innerHTML = ''; }
   const sc = document.getElementById('tb-score');
-  sc.innerHTML = tb.sessTotal ? '&#10003; <b>' + tb.sessOk + '</b> / ' + tb.sessTotal + (tb.streak > 1 ? ' &middot; streak <b>' + tb.streak + '</b>' : '') : '';
+  sc.innerHTML = tb.sessTotal ? '&#10003; <b>' + tb.sessOk + '</b> / ' + tb.sessTotal : '';
+  document.getElementById('tb-streak').innerHTML = 'Streak: <b>' + (tb.streak || 0) + '</b>';
   tbRenderWheel();
 }
 
