@@ -1881,6 +1881,26 @@
   .tb-card { position: relative; }
   .tb-streak { position: absolute; top: 14px; right: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 1px; color: var(--muted); }
   .tb-streak b { color: var(--accent); font-weight: 500; font-size: 15px; }
+  /* Grandmaster of Time: the reward for 10 in a row with the wheel faded all the way off */
+  .tb-party { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; animation: tbPartyIn .4s ease-out; }
+  @keyframes tbPartyIn { from { opacity: 0; } to { opacity: 1; } }
+  .tb-party-stage { position: relative; width: min(64vh, 84vw); aspect-ratio: 1; }
+  .tb-party-wheel svg { width: 100%; height: 100%; display: block; }
+  .tb-party .tb-seg { transition: fill-opacity .08s; }
+  .tb-party .tb-seg.lit { fill-opacity: 1 !important; stroke: #fff; stroke-width: 3; }
+  .tb-party-orbit { position: absolute; inset: -8%; animation: tbSpin 6s linear infinite; pointer-events: none; }
+  .tb-party-orbit .ic { position: absolute; width: 13%; left: 43.5%; top: 43.5%; }
+  .tb-party-orbit .ic svg { width: 100%; height: auto; animation: tbBob .5s ease-in-out infinite alternate; }
+  @keyframes tbSpin { to { transform: rotate(360deg); } }
+  @keyframes tbBob { from { transform: translateY(-10%) rotate(-14deg) scale(1); } to { transform: translateY(10%) rotate(14deg) scale(1.15); } }
+  .tb-party-title { font-family: 'Niramit', serif; font-size: clamp(30px, 5.2vw, 64px); color: var(--accent); text-align: center; margin-top: 14px; opacity: 0; transform: scale(.3); text-shadow: 0 0 24px rgba(216,219,100,.55); }
+  .tb-party-title.show { animation: tbTitle 1s cubic-bezier(.2,1.6,.4,1) forwards, tbGlow 1.2s ease-in-out 1s infinite alternate; }
+  @keyframes tbTitle { to { opacity: 1; transform: scale(1); } }
+  @keyframes tbGlow { from { text-shadow: 0 0 12px rgba(216,219,100,.4); } to { text-shadow: 0 0 36px rgba(216,219,100,.95); } }
+  .tb-party-sub { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 2px; color: #b8b8b0; margin-top: 8px; opacity: 0; transition: opacity .6s .5s; text-align: center; }
+  .tb-party-sub.show { opacity: 1; }
+  .tb-confetti { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: tbFall linear forwards; pointer-events: none; }
+  @keyframes tbFall { to { transform: translateY(110vh) rotate(720deg); } }
   .tb-card { max-width: none; padding: 20px 22px 22px; transition: border-color 0.2s, box-shadow 0.2s; }
   .tb-card.ok { border-color: var(--success); box-shadow: 0 0 0 3px rgba(76,175,80,0.22); }
   .tb-card.bad { border-color: var(--special-color); }
@@ -1952,7 +1972,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.46a</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.47a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -10749,6 +10769,8 @@ function tbCheck() {
     tbState.level++; tb.levelStreak = 0;
     fadeNote = TB_FADE_STREAK + ' in a row! The wheel fades to: ' + TB_LEVELS[tbState.level];
   }
+  // the final reward: wheel faded all the way to Off, and 10 more right in a row
+  if (ok && tbState.autoFade !== false && tbState.level === 3 && tb.levelStreak >= 10) { tb.levelStreak = 0; setTimeout(tbCelebrate, 700); }
   tbSave();
   const canon = answers[0];
   const shown = ok ? tb.tokens : canon;
@@ -10799,6 +10821,53 @@ function tbRenderSettings() {
 
 // ---------- the day wheel ----------
 // 24-hour ring: noon at the top, midnight at the bottom, mornings on the left, pm on the right.
+function tbCelebrate() {
+  if (document.querySelector('.tb-party')) return;
+  // borrow the full, colored wheel for a moment
+  const keepLvl = tbState.level, keepChecked = tb.checked;
+  tbState.level = 0; tb.checked = false; tbRenderWheel();
+  const wheel = document.getElementById('tb-wheel').innerHTML;
+  tbState.level = keepLvl; tb.checked = keepChecked; tbRenderWheel();
+  const ov = document.createElement('div'); ov.className = 'tb-party';
+  const icons = [TB_GONG, TB_DRUM, TB_MALLET, TB_GONG, TB_DRUM, TB_MALLET];
+  ov.innerHTML = '<div class="tb-party-stage"><div class="tb-party-wheel">' + wheel + '</div><div class="tb-party-orbit">' +
+    icons.map((ic, i) => { const a = i / icons.length * 2 * Math.PI;
+      return '<div class="ic" style="transform:translate(' + (Math.sin(a) * 380).toFixed(0) + '%,' + (-Math.cos(a) * 380).toFixed(0) + '%)"><svg viewBox="-12 -11 26 24" style="animation-delay:' + (i * .12) + 's">' + ic(0, 0) + '</svg></div>'; }).join('') +
+    '</div></div><div class="tb-party-title">คุณคือปรมาจารย์แห่งกาลเวลา!!</div><div class="tb-party-sub">YOU ARE THE GRANDMASTER OF TIME!!</div>';
+  document.body.appendChild(ov);
+  const segs = [...ov.querySelectorAll('.tb-seg')].sort((a, b) => a.dataset.h - b.dataset.h);
+  let done = false, timers = [];
+  const close = () => { if (!done) return; timers.forEach(clearTimeout); ov.remove(); window.removeEventListener('keydown', onKey, true); };
+  const onKey = (e) => { e.stopPropagation(); e.preventDefault(); close(); };
+  window.addEventListener('keydown', onKey, true);
+  ov.onclick = close;
+  // the hours light up in order, round and round, faster and faster
+  const LAPS = 4, total = LAPS * 24; let t = 0;
+  for (let k = 0; k < total; k++) {
+    const seg = segs[k % 24], d = Math.max(14, 95 * Math.pow(0.965, k));
+    timers.push(setTimeout(() => { seg.classList.add('lit'); setTimeout(() => seg.classList.remove('lit'), Math.max(60, d * 1.6)); }, t));
+    t += d;
+  }
+  // then the whole wheel flashes, and the title pops in
+  for (let f = 0; f < 3; f++) {
+    timers.push(setTimeout(() => segs.forEach(x => x.classList.add('lit')), t + 120 + f * 280));
+    timers.push(setTimeout(() => segs.forEach(x => x.classList.remove('lit')), t + 260 + f * 280));
+  }
+  timers.push(setTimeout(() => {
+    segs.forEach(x => x.classList.add('lit'));
+    ov.querySelector('.tb-party-title').classList.add('show'); ov.querySelector('.tb-party-sub').classList.add('show');
+    speakCluster('คุณคือปรมาจารย์แห่งกาลเวลา');
+    const cols = TB_BLOCKS.map(b => b.color);
+    for (let i = 0; i < 90; i++) {
+      const c = document.createElement('div'); c.className = 'tb-confetti';
+      c.style.left = (Math.random() * 100) + 'vw'; c.style.background = cols[i % cols.length];
+      c.style.animationDuration = (2.2 + Math.random() * 2.5) + 's'; c.style.animationDelay = (Math.random() * 1.2) + 's';
+      ov.appendChild(c);
+    }
+    done = true;
+    const sub = ov.querySelector('.tb-party-sub'); sub.innerHTML += '<br><br>tap anywhere to keep going';
+  }, t + 1000));
+}
 function tbRenderWheel() {
   const el = document.getElementById('tb-wheel');
   if (!el) return;
