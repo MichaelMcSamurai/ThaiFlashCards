@@ -1972,7 +1972,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.47a</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.48a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -2047,7 +2047,7 @@
           <div class="deck-thai-label">บอกเวลา</div>
           <div class="deck-count-tag">24 hours</div>
         </div>
-        <div class="deck-title">Time <span>Builder</span></div>
+        <div class="deck-title">Chrono <span>Master</span></div>
         <div class="deck-desc">Tell time the Thai way &mdash; ตี, โมงเช้า, บ่าย, โมงเย็น, ทุ่ม &mdash; built from tiles, with a day wheel that fades</div>
         <div class="deck-progress-row">
           <div class="deck-progress-track"><div class="deck-progress-fill" id="home-progress-time"></div></div>
@@ -2417,7 +2417,7 @@
   </div>
   <header>
     <div class="logo-thai">บอกเวลา</div>
-    <h1>Time <span>Builder</span></h1>
+    <h1>Chrono <span>Master</span></h1>
     <p class="subtitle">PICK THE BLOCK, PICK THE NUMBER, BUILD THE TIME</p>
   </header>
 
@@ -9548,7 +9548,7 @@ const STUDY_AREAS = {
   'view-speaking': 'Speaking', 'view-speaking-select': 'Speaking',
   'view-reading': 'Reading & Writing', 'view-reading-select': 'Reading & Writing',
   'view-lookalikes': 'Lookalikes', 'view-combos': 'Vowel Combos', 'view-classes': 'Tones: Class Sorter', 'view-tones': 'Tones', 'view-readinghub': 'Reading',
-  'view-quiz': 'Quizmeister', 'view-quiz-select': 'Quizmeister', 'view-time': 'Time Builder',
+  'view-quiz': 'Quizmeister', 'view-quiz-select': 'Quizmeister', 'view-time': 'Chrono Master',
   'view-wordgame': 'Word Catch', 'view-home': 'Home screen'
 };
 
@@ -10960,7 +10960,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'w' || e.key === 'W') { e.preventDefault(); tbSetLevel((tbState.level + 1) % 4); return; }
 });
 
-// Deep links: index.html#time opens Time Builder directly (any deck tile's id works, e.g. #quiz, #combos).
+// Deep links: index.html#time opens Chrono Master (formerly Time Builder) directly (any deck tile's id works, e.g. #quiz, #combos).
 (function openDeckFromLink() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (id && /^[a-z]+$/.test(id) && document.querySelector('[onclick="enterDeck(\'' + id + '\')"]')) setTimeout(() => enterDeck(id), 0);
