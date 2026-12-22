@@ -1972,7 +1972,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.49</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.50</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -3594,7 +3594,7 @@ const phrasesData = [
   { thai: "เปื้อน", clusters: ["เปื้อน"], phonetic: "bpʉ̂an", english: "Stained", category: "Shopping" },
   { thai: "ซีด", clusters: ["ซีด"], phonetic: "sîit", english: "Faded", category: "Shopping" },
   { thai: "หด", clusters: ["หด"], phonetic: "hòt", english: "Shrunken", category: "Shopping" },
-  { thai: "ยืด", clusters: ["ยืด"], phonetic: "yʉ̂ʉt", english: "Stretched", category: "Shopping" },
+  { thai: "ยืด", clusters: ["ยืด"], phonetic: "yʉ̂ʉt", english: "To stretch / stretched", category: "Shopping" },
   { thai: "น้อยเกินไป", clusters: ["น้อย", "เกิน", "ไป"], phonetic: "nɔ́ɔy gəən bpai", english: "Too little", category: "Shopping" },
   { thai: "เวลาไม่เข้าใจ คุณทำยังไงครับ?", clusters: ["เว", "ลา", "ไม่", "เข้า", "ใจ ", "คุณ", "ทำ", "ยัง", "ไง", "ครับ?"], phonetic: "wee-laa mâi khâo-jai khun tham yaŋ-ŋai (khráp)?", english: "When you don't understand, what do you do?", usage: "Class 3 (Speaking 2) dialogue - substitution drill", category: "Conversation", cls: "Class 3", level: "S2" },
   { thai: "ตอนเรียนภาษาไทย Level 1 อะไรยากที่สุดครับ?", clusters: ["ตอน", "เรียน", "ภา", "ษา", "ไทย ", "Level ", "1 ", "อะ", "ไร", "ยาก", "ที่", "สุด", "ครับ?"], phonetic: "tɔɔn rīan phasăa thāy Level 1 'arāy yâak thîisùt (khráp)?", english: "When studying Thai Level 1, what was the most difficult?", usage: "Class 3 (Speaking 2) dialogue - substitution drill", category: "Conversation", cls: "Class 3", level: "S2" },
@@ -3728,7 +3728,7 @@ const phrasesData = [
   { thai: "เก้าอี้ชายหาด", clusters: ["เก้า", "อี้", "ชาย", "หาด"], phonetic: "gâo-îi chaai-hàat", english: "Beach chair", category: "Basic Travel" },
   { thai: "ไม่โอเค", clusters: ["ไม่", "โอ", "เค"], phonetic: "mâi oo-khee", english: "Not OK", category: "Simple Good / Bad" },
   { thai: "ก็ดีนะ", clusters: ["ก็", "ดี", "นะ"], phonetic: "gɔ̂ɔ-dii-ná", english: "It's okay / that's fine", category: "Casual / Regional Extras" },
-  { thai: "เรื่อยๆ", clusters: ["เรื่อยๆ"], phonetic: "rʉ̂ay-rʉ̂ay", english: "Same old / so-so", category: "Casual / Regional Extras" },
+  { thai: "เรื่อยๆ", clusters: ["เรื่อยๆ"], phonetic: "rʉ̂ay-rʉ̂ay", english: "Continuously, keep on (also: same old / so-so)", category: "Casual / Regional Extras" },
   // ---- v0.13: words from Instagram/Facebook screenshots, romanization in the game style ----
   { thai: "สวยมาก", clusters: ["สวย", "มาก"], phonetic: "sŭay mâak", english: "You're so beautiful", category: "Compliments" },
   { thai: "หล่อมาก", clusters: ["หล่อ", "มาก"], phonetic: "lɔ̀ɔ mâak", english: "You're so handsome", category: "Compliments" },
@@ -5003,6 +5003,56 @@ const phrasesData = [
   { thai: "คุณคิดว่าก๋วยเตี๋ยวอร่อยไหมครับ?", clusters: ["คุณ", "คิด", "ว่า", "ก๋วย", "เตี๋ยว", "อร่อย", "ไหม", "ครับ?"], phonetic: "khun khít wâa gŭay-dtĭaw à-rɔ̀y măi (khráp)?", english: "Do you think the noodles are tasty?", usage: "Class 6 (Speaking 1) dialogue", category: "Food", cls: "Class 6" },
   { thai: "ผมคิดว่าก๋วยเตี๋ยวอร่อยครับ", clusters: ["ผม", "คิด", "ว่า", "ก๋วย", "เตี๋ยว", "อร่อย", "ครับ"], phonetic: "phŏm khít wâa gŭay-dtĭaw à-rɔ̀y (khráp)", english: "I think the noodles are tasty.", usage: "Class 6 (Speaking 1) dialogue", category: "Food", cls: "Class 6" },
   { thai: "ผมคิดว่าก๋วยเตี๋ยวไม่อร่อยครับ", clusters: ["ผม", "คิด", "ว่า", "ก๋วย", "เตี๋ยว", "ไม่", "อร่อย", "ครับ"], phonetic: "phŏm khít wâa gŭay-dtĭaw mâi à-rɔ̀y (khráp)", english: "I don't think the noodles are tasty.", usage: "Class 6 (Speaking 1) dialogue", category: "Food", cls: "Class 6" },
+  // v0.50: Saturday tutor sheets, Dec 19 2026 (saved set "Tutor 12.19.2026")
+  { thai: "พูดช้าๆหน่อยครับ", clusters: ["พูด", "ช้าๆ", "หน่อย", "ครับ"], phonetic: "phûut cháa-cháa nɔ̀y khráp", english: "Please speak slowly", usage: "Tutor 12.19.2026. Word by word: speak, slow-slow, a bit", category: "Conversation" },
+  { thai: "พูดช้าๆหน่อยได้ไหมครับ", clusters: ["พูด", "ช้าๆ", "หน่อย", "ได้", "ไหม", "ครับ"], phonetic: "phûut cháa-cháa nɔ̀y dâai măi khráp", english: "Could you speak slowly, please?", usage: "Tutor 12.19.2026. Adding ได้ไหม (can you?) makes it a softer request", category: "Conversation" },
+  { thai: "หน่อย", clusters: ["หน่อย"], phonetic: "nɔ̀y", english: "A bit / a little", usage: "Tutor 12.19.2026. Added after a request to soften it, like \"please\"", category: "Particles & Fillers" },
+  { thai: "ผมได้ยินไม่ชัด", clusters: ["ผม", "ได้", "ยิน", "ไม่", "ชัด"], phonetic: "phŏm dâi-yin mâi chát", english: "I can't hear you clearly", usage: "Tutor 12.19.2026. Word by word: I, hear, not, clear", category: "Conversation" },
+  { thai: "พูดอีกครั้งได้ไหม", clusters: ["พูด", "อีก", "ครั้ง", "ได้", "ไหม"], phonetic: "phûut ìik khráŋ dâai măi", english: "Could you say that again?", usage: "Tutor 12.19.2026. Word by word: speak, again, can you?", category: "Conversation" },
+  { thai: "อีกครั้ง", clusters: ["อีก", "ครั้ง"], phonetic: "ìik khráŋ", english: "Again / one more time", usage: "Tutor 12.19.2026. อีก = more, ครั้ง = time (occasion)", category: "Conversation" },
+  { thai: "ฝึกบ่อยๆ", clusters: ["ฝึก", "บ่อยๆ"], phonetic: "fʉ̀k bɔ̀y-bɔ̀y", english: "Practice often", usage: "Tutor 12.19.2026", category: "Exercise" },
+  { thai: "ฝึกไปเรื่อยๆ", clusters: ["ฝึก", "ไป", "เรื่อยๆ"], phonetic: "fʉ̀k bpai rʉ̂ay-rʉ̂ay", english: "Keep practicing", usage: "Tutor 12.19.2026. ไปเรื่อยๆ after a verb = keep on doing it", category: "Exercise" },
+  { thai: "บ่อยๆ", clusters: ["บ่อยๆ"], phonetic: "bɔ̀y-bɔ̀y", english: "Often", usage: "Tutor 12.19.2026", category: "Daily Life" },
+  { thai: "ฝึก", clusters: ["ฝึก"], phonetic: "fʉ̀k", english: "To practice / train", usage: "Tutor 12.19.2026. ฝึก and หัด combine as ฝึกหัด", category: "Common Verbs" },
+  { thai: "หัด", clusters: ["หัด"], phonetic: "hàt", english: "To practice (learning something new)", usage: "Tutor 12.19.2026", category: "Common Verbs" },
+  { thai: "เตะ", clusters: ["เตะ"], phonetic: "dtè", english: "To kick", usage: "Tutor 12.19.2026", category: "Exercise" },
+  { thai: "เลิกเรียน", clusters: ["เลิก", "เรียน"], phonetic: "lə̂ək rian", english: "All done / class is over", usage: "Tutor 12.19.2026. เลิก = quit, stop. Literally \"stop studying\"", category: "Classroom" },
+  { thai: "เริ่มเรียน", clusters: ["เริ่ม", "เรียน"], phonetic: "rə̂əm rian", english: "Let's start (class)", usage: "Tutor 12.19.2026. Literally \"begin studying\"", category: "Classroom" },
+  { thai: "มาเริ่มกัน", clusters: ["มา", "เริ่ม", "กัน"], phonetic: "maa rə̂əm gan", english: "Let's start", usage: "Tutor 12.19.2026. มา + verb + กัน = let's do it together", category: "Classroom" },
+  { thai: "ถึงเวลาเลิกเรียน", clusters: ["ถึง", "เว", "ลา", "เลิก", "เรียน"], phonetic: "thʉ̆ŋ wee-laa lə̂ək rian", english: "Time to finish class", usage: "Tutor 12.19.2026. ถึงเวลา = it's time to (literally \"arrive time\")", category: "Classroom" },
+  { thai: "เลิกเรียนได้", clusters: ["เลิก", "เรียน", "ได้"], phonetic: "lə̂ək rian dâai", english: "You can finish class now", usage: "Tutor 12.19.2026. ได้ at the end = can, may", category: "Classroom" },
+  { thai: "คุณดูเหนื่อย", clusters: ["คุณ", "ดู", "เหนื่อย"], phonetic: "khun duu nʉ̀ay", english: "You look tired", usage: "Tutor 12.19.2026. Swap เหนื่อย for ร้อน (hot) or ผ่อนคลาย (relaxed)", category: "Conversation" },
+  { thai: "วิธีที่ 1", clusters: ["วิ", "ธี", "ที่", " ", "1"], phonetic: "wí-thii thîi nʉ̀ŋ", english: "1st way / method 1", usage: "Tutor 12.19.2026. วิธี = way, method. ที่ + number = 1st, 2nd, 3rd", category: "Exercise" },
+  { thai: "วิธีที่ 2", clusters: ["วิ", "ธี", "ที่", " ", "2"], phonetic: "wí-thii thîi sɔ̆ɔŋ", english: "2nd way / method 2", usage: "Tutor 12.19.2026", category: "Exercise" },
+  { thai: "วิธีที่ 3", clusters: ["วิ", "ธี", "ที่", " ", "3"], phonetic: "wí-thii thîi săam", english: "3rd way / method 3", usage: "Tutor 12.19.2026", category: "Exercise" },
+  { thai: "ไม่ต้องใช้ความแข็งแรง", clusters: ["ไม่", "ต้อง", "ใช้", "ความ", "แข็ง", "แรง"], phonetic: "mâi dtɔ̂ŋ chái khwaam-khɛ̆ŋ-rɛɛŋ", english: "Don't use strength", usage: "Tutor 12.19.2026. ไม่ต้อง = no need to", category: "Exercise" },
+  { thai: "ไม่ต้องออกแรงต้าน", clusters: ["ไม่", "ต้อง", "ออก", "แรง", "ต้าน"], phonetic: "mâi dtɔ̂ŋ ɔ̀ɔk rɛɛŋ dtâan", english: "Don't use strength to resist", usage: "Tutor 12.19.2026. ออกแรง = exert force, ต้าน = resist", category: "Exercise" },
+  { thai: "ไม่ต้องใช้กล้ามเนื้อ", clusters: ["ไม่", "ต้อง", "ใช้", "กล้าม", "เนื้อ"], phonetic: "mâi dtɔ̂ŋ chái glâam-nʉ́a", english: "Don't use your muscles", usage: "Tutor 12.19.2026", category: "Exercise" },
+  { thai: "ความแข็งแรง", clusters: ["ความ", "แข็ง", "แรง"], phonetic: "khwaam-khɛ̆ŋ-rɛɛŋ", english: "Strength", usage: "Tutor 12.19.2026. แข็ง = hard, แรง = force. ความ turns it into a noun", category: "Exercise" },
+  { thai: "แรงต้าน", clusters: ["แรง", "ต้าน"], phonetic: "rɛɛŋ dtâan", english: "Resistance (strength used against someone)", usage: "Tutor 12.19.2026. แรง = force, ต้าน = resist", category: "Exercise" },
+  { thai: "กล้ามเนื้อ", clusters: ["กล้าม", "เนื้อ"], phonetic: "glâam-nʉ́a", english: "Muscle", usage: "Tutor 12.19.2026. เนื้อ is the same word as meat / beef", category: "Body" },
+  { thai: "ครั้งหน้าเราจะ...", clusters: ["ครั้ง", "หน้า", "เรา", "จะ", "..."], phonetic: "khráŋ nâa rao jà...", english: "Next time we will...", usage: "Tutor 12.19.2026. Add a verb: ครั้งหน้าเราจะเตะ = next time we'll kick", category: "Exercise" },
+  { thai: "ครั้งต่อไป", clusters: ["ครั้ง", "ต่อ", "ไป"], phonetic: "khráŋ dtɔ̀ɔ-bpai", english: "Next time / the next one", usage: "Tutor 12.19.2026. Same idea as ครั้งหน้า. ต่อไป = next, onward", category: "Daily Life" },
+  { thai: "เหยียด", clusters: ["เหยียด"], phonetic: "yìat", english: "To stretch out, extend (arms or legs)", usage: "Tutor 12.19.2026. Pairs with ยืด (to stretch)", category: "Exercise" },
+  { thai: "ป้องกัน", clusters: ["ป้อง", "กัน"], phonetic: "bpɔ̂ŋ-gan", english: "To defend / defense", usage: "Tutor 12.19.2026. Also means to prevent or protect", category: "Exercise" },
+  { thai: "การเคลื่อนไหว", clusters: ["การ", "เคลื่อน", "ไหว"], phonetic: "gaan khlʉ̂an-wăi", english: "Movement", usage: "Tutor 12.19.2026. การ turns the verb เคลื่อนไหว (to move) into a noun", category: "Exercise" },
+  { thai: "การทรงตัว", clusters: ["การ", "ทรง", "ตัว"], phonetic: "gaan soŋ-dtua", english: "Balance", usage: "Tutor 12.19.2026. ทร is said as s here. ทรงตัว = keep the body steady", category: "Exercise" },
+  { thai: "อุ่นเครื่อง", clusters: ["อุ่น", "เครื่อง"], phonetic: "ùn-khrʉ̂aŋ", english: "To warm up", usage: "Tutor 12.19.2026. Literally \"warm the engine\"", category: "Exercise" },
+  { thai: "วอร์มอัป", clusters: ["วอร์ม", "อัป"], phonetic: "wɔɔm-áp", english: "To warm up", usage: "Tutor 12.19.2026. From English \"warm up\"", category: "Exercise" },
+  { thai: "คอ", clusters: ["คอ"], phonetic: "khɔɔ", english: "Neck", usage: "Tutor 12.19.2026. Also throat: เจ็บคอ = sore throat", category: "Body" },
+  { thai: "เข่า", clusters: ["เข่า"], phonetic: "khào", english: "Knee", usage: "Tutor 12.19.2026. Low tone. Compare เขา (he/she, rising) and เข้า (enter, falling)", category: "Body" },
+  { thai: "หัวเข่า", clusters: ["หัว", "เข่า"], phonetic: "hŭa-khào", english: "Knee / kneecap", usage: "Tutor 12.19.2026. Literally \"head knee\"", category: "Body" },
+  { thai: "ทุ่ม", clusters: ["ทุ่ม"], phonetic: "thûm", english: "To throw (a person, as in judo)", usage: "Tutor 12.19.2026. Same word as ทุ่ม, the evening o'clock", category: "Exercise" },
+  { thai: "ล็อกข้อต่อ", clusters: ["ล็อก", "ข้อ", "ต่อ"], phonetic: "lɔ́k khɔ̂ɔ-dtɔ̀ɔ", english: "Joint lock", usage: "Tutor 12.19.2026. ล็อก is English \"lock\". ข้อต่อ = joint (literally \"joint connect\")", category: "Exercise" },
+  { thai: "ล็อกข้อมือ", clusters: ["ล็อก", "ข้อ", "มือ"], phonetic: "lɔ́k khɔ̂ɔ-mʉʉ", english: "Wrist lock", usage: "Tutor 12.19.2026. ข้อมือ = wrist, literally \"joint hand\" (like ข้อเท้า, ankle)", category: "Exercise" },
+  { thai: "กลิ้ง", clusters: ["กลิ้ง"], phonetic: "glîŋ", english: "To roll", usage: "Tutor 12.19.2026", category: "Exercise" },
+  { thai: "หล่น", clusters: ["หล่น"], phonetic: "lòn", english: "To fall / drop (things)", usage: "Tutor 12.19.2026. ล้ม = fall over, ตก = fall from a height, หล่น = drop off", category: "Exercise" },
+  { thai: "เจอกันครั้งหน้า", clusters: ["เจอ", "กัน", "ครั้ง", "หน้า"], phonetic: "jəə gan khráŋ nâa", english: "See you next time", usage: "Tutor 12.19.2026. Word by word: meet, each other, next time", category: "Greetings" },
+  { thai: "เจอกัน", clusters: ["เจอ", "กัน"], phonetic: "jəə gan", english: "See you", usage: "Tutor 12.19.2026. Literally \"meet each other\"", category: "Greetings" },
+  { thai: "ไม่เจอกันตั้งนาน", clusters: ["ไม่", "เจอ", "กัน", "ตั้ง", "นาน"], phonetic: "mâi jəə gan dtâŋ naan", english: "Long time no see", usage: "Tutor 12.19.2026. ตั้งนาน = for such a long time", category: "Greetings" },
+  { thai: "ไม่ได้เจอกันนานเลย", clusters: ["ไม่", "ได้", "เจอ", "กัน", "นาน", "เลย"], phonetic: "mâi dâi jəə gan naan ləəy", english: "Long time no see / we haven't met in ages", usage: "Tutor 12.19.2026. ไม่ได้ + verb = didn't, haven't", category: "Greetings" },
+  { thai: "ดีใจที่ได้เจอคุณนะ", clusters: ["ดี", "ใจ", "ที่", "ได้", "เจอ", "คุณ", "นะ"], phonetic: "dii-jai thîi dâi jəə khun ná", english: "Good to see you", usage: "Tutor 12.19.2026. Word by word: glad, that, got to, meet, you", category: "Greetings" },
+  { thai: "ดีใจที่ได้เจอนะ", clusters: ["ดี", "ใจ", "ที่", "ได้", "เจอ", "นะ"], phonetic: "dii-jai thîi dâi jəə ná", english: "Good to see you (shorter)", usage: "Tutor 12.19.2026. Same phrase without คุณ (you)", category: "Greetings" },
 ];
 
 // Phrase "class" tags are optional - only entries pulled from a specific
@@ -7105,8 +7155,20 @@ function findSet(name) { return savedSets.find(x => x.name.toLowerCase() === Str
 
 // ---------- BUILT-IN SETS (v0.39): tutor sessions added by Claude ----------
 // Each one shows up in Saved sets once. Delete it and it stays deleted.
-// Cards are listed by their Thai; the first Speaking card with that Thai is used.
+// Cards are listed by their Thai; a card tagged with the
+// set's name wins (ทุ่ม = throw vs. o'clock), otherwise the first match is used.
 const BUILTIN_SETS = [
+  { name: 'Tutor 12.19.2026', thai: [
+    'พูดช้าๆหน่อยครับ', 'พูดช้าๆหน่อยได้ไหมครับ', 'ช้า', 'หน่อย', 'ผมได้ยินไม่ชัด', 'ได้ยิน', 'ชัด', 'พูดอีกครั้งได้ไหม',
+    'อีกครั้ง', 'ฝึกบ่อยๆ', 'ฝึกไปเรื่อยๆ', 'บ่อยๆ', 'เรื่อยๆ', 'ฝึก', 'หัด', 'เดิน',
+    'วิ่ง', 'เตะ', 'เลิกเรียน', 'เริ่มเรียน', 'มาเริ่มกัน', 'ถึงเวลาเลิกเรียน', 'เลิกเรียนได้', 'คุณดูเหนื่อย',
+    'เหนื่อย', 'ร้อน', 'ผ่อนคลาย', 'สบาย', 'วิธีที่ 1', 'วิธีที่ 2', 'วิธีที่ 3', 'ไม่ต้องใช้ความแข็งแรง',
+    'ไม่ต้องออกแรงต้าน', 'ไม่ต้องใช้กล้ามเนื้อ', 'ไม่ต้อง', 'ใช้', 'ความแข็งแรง', 'แรงต้าน', 'กล้ามเนื้อ', 'ครั้งหน้าเราจะ...',
+    'ครั้งหน้า', 'ครั้งต่อไป', 'ยืด', 'เหยียด', 'ป้องกัน', 'การเคลื่อนไหว', 'การทรงตัว', 'อุ่นเครื่อง',
+    'วอร์มอัป', 'ขา', 'คอ', 'เข่า', 'หัวเข่า', 'ทุ่ม', 'ล็อกข้อต่อ', 'ล็อกข้อมือ',
+    'กลิ้ง', 'ล้ม', 'ตก', 'หล่น', 'เจอกันครั้งหน้า', 'เจอกัน', 'ไม่เจอกันตั้งนาน', 'ไม่ได้เจอกันนานเลย',
+    'ดีใจที่ได้เจอคุณนะ', 'ดีใจที่ได้เจอนะ',
+  ] },
   { name: 'Tutor 12.12.2026', thai: [
     'ครึ่ง', 'กิโล', 'โล', 'ขีด', 'ผัก', 'ผลไม้', 'ไก่', 'เนื้อ',
     'หมู', 'เนื้อหมู', 'ปลา', 'อยากได้', 'ซื้อ', 'ไก่ 1 ตัว', 'ปีกไก่', 'น่องไก่',
@@ -7139,7 +7201,8 @@ const SEEDED_KEY = 'thai-study-sets-seeded-v1';
     if (findSet(b.name)) return;
     const ids = [];
     b.thai.forEach(t => {
-      const card = decks.speaking.data.find(p => p.thai === t);
+      const same = decks.speaking.data.filter(p => p.thai === t);
+      const card = same.find(p => (p.usage || '').startsWith(b.name)) || same[0];
       if (card) { const id = decks.speaking.idOf(card); if (!ids.includes(id)) ids.push(id); }
       else console.warn('Built-in set "' + b.name + '": no card for', t);
     });
