@@ -1972,7 +1972,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.50</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.51</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -2106,6 +2106,7 @@
   </div>
 
   <div class="sp-sets" id="sp-sets">
+    <div class="sp-save-note" id="sp-book-note" style="font-size:15px;color:var(--accent);margin:0 0 12px"></div>
     <div class="sp-sets-title">My sets</div>
     <div id="sp-sets-list"></div>
   </div>
@@ -7060,6 +7061,45 @@ const PILE_KEY = 'thai-study-pile-v1';
 const PILE_LIST_MAX = 60;
 let pileIds = [];
 try { pileIds = JSON.parse(localStorage.getItem(PILE_KEY) || '[]'); } catch (e) { pileIds = []; }
+// ---------- BOOK CARDS (v0.51): study lists sent from the Thai picture books ----------
+// A book opens index.html#set=<base64url JSON>: { n: set name, c: [{ t, p, e, u, s, k }] }
+// t Thai, p romanization, e English, u book title, s word to speak, k i/v/f (start sound, vowel, ending).
+// Words already in the deck reuse their card. Anything else becomes a new card, kept on this device.
+const BOOK_KEY = 'thai-book-cards-v1';
+const BOOK_KIND = { i: 'Starting sound', v: 'Vowel', f: 'Ending sound' };
+let bookCards = [];
+try { bookCards = JSON.parse(localStorage.getItem(BOOK_KEY) || '[]'); } catch (e) { bookCards = []; }
+if (!Array.isArray(bookCards)) bookCards = [];
+const bookThai = t => String(t == null ? '' : t).replace(/[^\u0E00-\u0E7F\u25CC ]/g, '').slice(0, 80);
+const bookText = t => String(t == null ? '' : t).slice(0, 300);
+function makeBookCard(c) {
+  return { _kind: 'phrase', level: 'S1', category: 'From a book', cls: BOOK_KIND[c.k] || '', thai: bookThai(c.t),
+    clusters: [bookThai(c.t)], phonetic: bookText(c.p), english: bookText(c.e), usage: bookText(c.u), tts: bookThai(c.s) || undefined };
+}
+const incomingBook = (() => {
+  const m = /^#set=([\w-]+)$/.exec(location.hash);
+  if (!m) return null;
+  try {
+    const bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!d || !Array.isArray(d.c)) return null;
+    return { name: bookText(d.n).slice(0, 60).trim() || 'From a book', cards: d.c.slice(0, 200).filter(c => c && bookThai(c.t)), ids: [] };
+  } catch (e) { console.warn('Could not read the book list', e); return null; }
+})();
+bookCards.forEach(c => decks.speaking.data.push(makeBookCard(c)));
+if (incomingBook) {
+  const sp = decks.speaking;
+  incomingBook.cards.forEach(c => {
+    const card = makeBookCard(c);
+    let hit = c.k ? sp.data.find(p => sp.idOf(p) === sp.idOf(card)) : sp.data.find(p => p.thai === card.thai);
+    if (!hit) { sp.data.push(card); bookCards.push(c); hit = card; }
+    const id = sp.idOf(hit);
+    if (!incomingBook.ids.includes(id)) incomingBook.ids.push(id);
+  });
+  try { localStorage.setItem(BOOK_KEY, JSON.stringify(bookCards)); } catch (e) {}
+}
+
 const speakingById = new Map(decks.speaking.data.map(p => [decks.speaking.idOf(p), p]));
 pileIds = pileIds.filter(id => speakingById.has(id));
 let pileClearArmed = null;
@@ -7211,6 +7251,19 @@ const SEEDED_KEY = 'thai-study-sets-seeded-v1';
   });
   if (changed) saveSets();
   try { localStorage.setItem(SEEDED_KEY, JSON.stringify(seeded)); } catch (e) {}
+}
+
+// Sending a list again adds the new cards to the same set; nothing is taken out.
+if (incomingBook && incomingBook.ids.length) {
+  const old = findSet(incomingBook.name);
+  const fresh = incomingBook.ids.filter(id => !old || !old.ids.includes(id));
+  if (old) { old.ids.push(...fresh); old.updated = Date.now(); }
+  else savedSets.unshift({ name: incomingBook.name, ids: incomingBook.ids.slice(), created: Date.now() });
+  saveSets();
+  setTimeout(() => {
+    enterDeck('speaking');
+    setText('sp-book-note', fresh.length ? 'Added ' + fresh.length + (fresh.length === 1 ? ' card' : ' cards') + ' to “' + incomingBook.name + '”' : '“' + incomingBook.name + '” already has all of these cards');
+  }, 0);
 }
 
 function defaultSetName() {
@@ -7854,6 +7907,10 @@ function clusterHtml(text, clusters) {
 }
 
 function speakCluster(text, el) {
+  if (text.includes('\u25CC')) {  // a bare vowel can't be spoken: say its example word
+    const c = bookCards.find(x => x.t === text);
+    text = (c && bookThai(c.s)) || text.replace(/\u25CC/g, 'อ');
+  }
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
   setTimeout(() => {
