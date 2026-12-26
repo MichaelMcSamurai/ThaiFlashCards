@@ -1972,7 +1972,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.52</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.52a</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -7072,9 +7072,11 @@ try { bookCards = JSON.parse(localStorage.getItem(BOOK_KEY) || '[]'); } catch (e
 if (!Array.isArray(bookCards)) bookCards = [];
 const bookThai = t => String(t == null ? '' : t).replace(/[^\u0E00-\u0E7F\u25CC ]/g, '').slice(0, 80);
 const bookText = t => String(t == null ? '' : t).slice(0, 300);
+// Letter and vowel cards keep Thai off the English side: "สวย (sŭay)" becomes "sŭay" (v0.52a, also cleans cards sent earlier)
+const bookEnglish = t => bookText(t).replace(/[\u0E00-\u0E7F]+ \(([^)]*)\)/g, '$1');
 function makeBookCard(c) {
   return { _kind: 'phrase', level: 'S1', category: 'From a book', cls: BOOK_KIND[c.k] || '', thai: bookThai(c.t),
-    clusters: [bookThai(c.t)], phonetic: bookText(c.p), english: bookText(c.e), usage: bookText(c.u), tts: bookThai(c.s) || undefined };
+    clusters: [bookThai(c.t)], phonetic: bookText(c.p), english: c.k ? bookEnglish(c.e) : bookText(c.e), usage: bookText(c.u), tts: bookThai(c.s) || undefined };
 }
 const incomingBook = (() => {
   const m = /^#set=([\w-]+)$/.exec(location.hash);
