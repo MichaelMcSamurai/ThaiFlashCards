@@ -1972,7 +1972,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.51</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.52</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -8217,10 +8217,12 @@ const vcPatterns = [
   { id: 'glide', label: '-a glides', rule: 'Pattern 3: the mark on top gives the first sound, the letter at the end adds "a".' },
   { id: 'frame', label: 'เ frame', rule: 'Pattern 4: เ is a frame, not a sound. Read the whole frame together.' },
   { id: 'memo',  label: 'Memorise', rule: 'One of the three that don’t add up from their parts. Just memorise it.' },
+  { id: 'slide', label: 'Slides ย ว', rule: 'Pattern 5: at the end of a syllable, ย slides to a y sound and ว slides to a w, o or u sound.' },
 ];
 // Carrier spellings, so a bare vowel sound can be spoken aloud.
 const vcCarrier = { ia: 'เอีย', 'ʉa': 'เอือ', ua: 'อัว', 'ʉʉ': 'อือ', 'ʉ': 'อึ', a: 'อะ', aa: 'อา', e: 'เอะ', ee: 'เอ',
-  'ɛ': 'แอะ', 'ɛɛ': 'แอ', o: 'โอะ', oo: 'โอ', 'ɔ': 'เอาะ', 'ɔɔ': 'ออ', 'ə': 'เออะ', 'əə': 'เออ', ao: 'เอา', i: 'อิ', ii: 'อี', u: 'อุ', uu: 'อู' };
+  'ɛ': 'แอะ', 'ɛɛ': 'แอ', o: 'โอะ', oo: 'โอ', 'ɔ': 'เอาะ', 'ɔɔ': 'ออ', 'ə': 'เออะ', 'əə': 'เออ', ao: 'เอา', i: 'อิ', ii: 'อี', u: 'อุ', uu: 'อู',
+  ai: 'ไอ', aai: 'อาย', aao: 'อาว', 'ɔɔy': 'ออย', uay: 'อวย', 'ʉay': 'เอือย', 'əəy': 'เอย', iaw: 'เอียว', 'ɛɛw': 'แอว', iu: 'อิว' };
 const vcItems = [
   { w: 'แนะ', rom: 'nɛ́', eng: 'suggest', frame: 'แกะ', sound: 'ɛ', trap: 'ɛɛ', tags: ['short'], br: 'แก (ɛɛ) + ะ → แกะ, short ɛ' },
   { w: 'โต๊ะ', rom: 'dtó', eng: 'table', frame: 'โกะ', sound: 'o', trap: 'oo', tags: ['short'], br: 'โก (oo) + ะ → โกะ, short o' },
@@ -8252,6 +8254,26 @@ const vcItems = [
   { w: 'คน', rom: 'khon', eng: 'person', frame: 'กน', sound: 'o', trap: 'a', tags: ['drop'], br: 'Nothing written between two consonants (กน): a hidden short o.' },
   { w: 'ต้ม', rom: 'dtôm', eng: 'boiled', frame: 'กน', sound: 'o', trap: 'a', tags: ['drop'], br: 'Nothing written between two consonants (กน): a hidden short o.' },
   { w: 'เจอ', rom: 'jəə', eng: 'meet', frame: 'เกอ', sound: 'əə', trap: 'ee', tags: ['frame'], br: 'เกอ = əə. Read the frame together, don\u2019t sound out เ first.' },
+  // Slides (v0.52): a vowel plus a final ย or ว
+  { w: 'สบาย', rom: 'sà-baai', eng: 'comfortable', frame: 'กาย', sound: 'aai', trap: 'ai', tags: ['slide'], br: 'กา (aa) + ย → กาย, long aai.' },
+  { w: 'ขาย', rom: 'khăai', eng: 'sell', frame: 'กาย', sound: 'aai', trap: 'ai', tags: ['slide'], br: 'กา (aa) + ย → กาย, long aai. ไก is the short one, ai.' },
+  { w: 'ซ้าย', rom: 'sáai', eng: 'left', frame: 'กาย', sound: 'aai', trap: 'aao', tags: ['slide'], br: 'กา (aa) + ย → กาย, aai. With ว it would be กาว, aao.' },
+  { w: 'ข้าว', rom: 'khâao', eng: 'rice', frame: 'กาว', sound: 'aao', trap: 'ao', tags: ['slide'], br: 'กา (aa) + ว → กาว, long aao. เกา is the short one, ao.' },
+  { w: 'ขาว', rom: 'khăao', eng: 'white', frame: 'กาว', sound: 'aao', trap: 'aai', tags: ['slide'], br: 'กา (aa) + ว → กาว, aao. With ย it would be กาย, aai.' },
+  { w: 'อร่อย', rom: 'à-rɔ̀ɔy', eng: 'delicious', frame: 'กอย', sound: 'ɔɔy', trap: 'uay', tags: ['slide'], br: 'กอ (ɔɔ) + ย → กอย, ɔɔy (last syllable).' },
+  { w: 'ร้อย', rom: 'rɔ́ɔy', eng: 'hundred', frame: 'กอย', sound: 'ɔɔy', trap: 'ɔɔ', tags: ['slide'], br: 'กอ (ɔɔ) + ย → กอย, ɔɔy.' },
+  { w: 'ช่วย', rom: 'chûay', eng: 'help', frame: 'กวย', sound: 'uay', trap: 'aai', tags: ['slide'], br: 'ว is the vowel here: กวน (ua) + ย → กวย, uay.' },
+  { w: 'กล้วย', rom: 'glûay', eng: 'banana', frame: 'กวย', sound: 'uay', trap: 'ɔɔy', tags: ['slide'], br: 'ว is the vowel here: กวน (ua) + ย → กวย, uay.' },
+  { w: 'เหนื่อย', rom: 'nʉ̀ay', eng: 'tired', frame: 'เกือย', sound: 'ʉay', trap: 'uay', tags: ['slide'], br: 'เกือ (ʉa) + ย → เกือย, ʉay.' },
+  { w: 'เมื่อย', rom: 'mʉ̂ay', eng: 'achy, tired', frame: 'เกือย', sound: 'ʉay', trap: 'əəy', tags: ['slide'], br: 'เกือ (ʉa) + ย → เกือย, ʉay.' },
+  { w: 'เลย', rom: 'ləəy', eng: 'so, at all', frame: 'เกย', sound: 'əəy', trap: 'ee', tags: ['slide'], br: 'เกอ (əə) drops its อ before ย → เกย, əəy. The เ is not ee.' },
+  { w: 'เนย', rom: 'nəəy', eng: 'butter', frame: 'เกย', sound: 'əəy', trap: 'ee', tags: ['slide'], br: 'เกอ (əə) drops its อ before ย → เกย, əəy. The เ is not ee.' },
+  { w: 'เขียว', rom: 'khĭaw', eng: 'green', frame: 'เกียว', sound: 'iaw', trap: 'ia', tags: ['slide'], br: 'เกีย (ia) + ว → เกียว, iaw.' },
+  { w: 'เที่ยว', rom: 'thîaw', eng: 'travel, go out', frame: 'เกียว', sound: 'iaw', trap: 'ʉay', tags: ['slide'], br: 'เกีย (ia) + ว → เกียว, iaw.' },
+  { w: 'แก้ว', rom: 'gɛ̂ɛw', eng: 'glass', frame: 'แกว', sound: 'ɛɛw', trap: 'ɛɛ', tags: ['slide'], br: 'แก (ɛɛ) + ว → แกว, ɛɛw.' },
+  { w: 'แมว', rom: 'mɛɛw', eng: 'cat', frame: 'แกว', sound: 'ɛɛw', trap: 'ee', tags: ['slide'], br: 'แก (ɛɛ) + ว → แกว, ɛɛw.' },
+  { w: 'หิว', rom: 'hĭu', eng: 'hungry', frame: 'กิว', sound: 'iu', trap: 'i', tags: ['slide'], br: 'กิ (i) + ว → กิว, iu.' },
+  { w: 'คิว', rom: 'khiu', eng: 'queue, line', frame: 'กิว', sound: 'iu', trap: 'iaw', tags: ['slide'], br: 'กิ (i) + ว → กิว, iu.' },
 ];
 // Wraps each run of Thai letters in the looped font (whole runs only, so
 // marks never get split from their consonant).
@@ -8267,6 +8289,11 @@ let vcSession = { right: 0, wrong: 0, streak: 0 };
 try { vcStats = JSON.parse(localStorage.getItem(VC_STATS_KEY) || '{}') || {}; } catch (e) { vcStats = {}; }
 try {
   const f = JSON.parse(localStorage.getItem(VC_FILTER_KEY) || 'null');
+  // v0.52: a saved "All" from before Slides existed still means All (checked once)
+  if (!localStorage.getItem('thai-combos-slides-seen')) {
+    if (Array.isArray(f) && f.length === 5) { f.push('slide'); localStorage.setItem(VC_FILTER_KEY, JSON.stringify(f)); }
+    localStorage.setItem('thai-combos-slides-seen', '1');
+  }
   if (Array.isArray(f) && f.length) vcActive = new Set(f.filter(id => vcPatterns.some(p => p.id === id)));
   if (!vcActive.size) vcActive = new Set(vcPatterns.map(p => p.id));
 } catch (e) {}
@@ -10110,6 +10137,8 @@ try {
   if (s && typeof s === 'object') {
     if (QZ_SOURCES.some(x => x.id === s.source)) qzSetup.source = s.source;
     if (s.sel) for (const k of Object.keys(qzSetup.sel)) if (Array.isArray(s.sel[k])) qzSetup.sel[k] = s.sel[k];
+    if (!localStorage.getItem('thai-quiz-slides-seen') && vcPatterns.every(p => p.id === 'slide' || qzSetup.sel.combos.includes('vc:' + p.id)) && !qzSetup.sel.combos.includes('vc:slide')) qzSetup.sel.combos.push('vc:slide');
+    localStorage.setItem('thai-quiz-slides-seen', '1');
     if (s.dir) for (const k of Object.keys(qzSetup.dir)) if (QZ_DIRECTIONS[k].some(d => d.id === s.dir[k])) qzSetup.dir[k] = s.dir[k];
     if (typeof s.rom === 'boolean') qzSetup.rom = s.rom;
     if (QZ_COUNTS.includes(s.count)) qzSetup.count = s.count;
