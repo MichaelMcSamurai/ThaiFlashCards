@@ -489,6 +489,7 @@ function draw(){
   $('home').hidden=cover;$('cover').hidden=!cover;document.querySelector('main').hidden=cover;
   if(cover){document.body.classList.remove('film');const w=$('where'),mid=S.page>0&&S.page<N;w.replaceChildren();
     const start=btn(mid?`Keep going from page ${S.page+1}`:'Start',false,()=>{cover=false;if(S.page>=N)restart();scrollTo(0,0);draw()});start.className='main';w.append(start);
+    if(S.page>=N)w.append(btn('See my last results',false,()=>{cover=false;scrollTo(0,0);draw()}));
     if(mid)w.append(btn('Start from page 1',false,()=>{restart();cover=false;scrollTo(0,0);draw()}));return}
   $('opts').replaceChildren();$('lines').replaceChildren();$('keys').replaceChildren();hint('');showEn(false);$('enb').hidden=S.page>=N;$('keys').hidden=S.mode!=='type'||S.page>=N;$('next').classList.remove('main');
   if(S.mode==='film')return filmHome();
@@ -517,7 +518,7 @@ function scoreCard(){const c=document.createElement('div');c.className='score';c
 function finish(){
   const p=document.createElement('div');$('lines').append(lineEl(0,'จบ'),scoreCard());$('lines').querySelectorAll('input').forEach(i=>i.remove());
   /* S.count is how many times in a row a word was right: three clears it from this list */
-  const t=Object.entries(S.tricky).filter(([w])=>WORDS[w]&&(S.count[w]||0)<3).sort((a,c)=>c[1]-a[1]).slice(0,8);
+  const t=Object.entries(S.tricky).filter(([w])=>WORDS[w]&&(S.count[w]||0)<3).sort((a,c)=>c[1]-a[1]);
   if(t.length){p.innerHTML='<h3 class="trip">Words that tripped you up</h3><p class="trip">You missed these or looked up the answer. Get one right three times in a row and it leaves the list.</p>';
     const r=document.createElement('div');r.className='row trips';t.forEach(([w,n])=>{const x=btn('',false,e=>{e.stopPropagation();if(!again(x))openPop(x)});x.dataset.w=w;x.innerHTML=`<b>${w}</b><span>${n} ${n===1?'miss':'misses'}</span>`;r.append(x)});p.append(r);
     const all=btn('',false,()=>{t.forEach(([w])=>{if(!S.study[keyOf('w',w,'')])toggleStudy('w',w,'')});label()}),label=()=>{const left=t.filter(([w])=>!S.study[keyOf('w',w,'')]).length;all.disabled=!left;all.textContent=left?(left===t.length?'Add all to my study list':`Add the other ${left} to my study list`):'✓ All on my study list'};label();onStudy=label;all.className='main';all.style.marginTop='16px';p.append(all)}
