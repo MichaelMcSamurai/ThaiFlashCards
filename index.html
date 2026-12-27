@@ -1972,7 +1972,7 @@
   <div class="home-wrap">
     <div class="home-header">
       <div class="logo-thai">ศึกษาภาษาไทย</div>
-      <h1>Thai <span>Study</span><span class="version-tag">v0.52a</span></h1>
+      <h1>Thai <span>Study</span><span class="version-tag">v0.52b</span></h1>
       <p class="subtitle">Choose a deck to begin</p>
     </div>
 
@@ -6510,9 +6510,20 @@ const SP_ROM_KEY = 'thai-study-speaking-romanization';
 let speakingShowRom = true;
 try { speakingShowRom = localStorage.getItem(SP_ROM_KEY) !== 'off'; } catch (e) {}
 
+// v0.52b: sets sent from a storybook are reading practice, so they start with the romanization
+// off the Thai side. The button still works there, and is remembered separately.
+const SP_BOOK_ROM_KEY = 'thai-study-book-romanization';
+let speakingBookRom = false, bookScope = null, romShownNow = null;
+try { speakingBookRom = localStorage.getItem(SP_BOOK_ROM_KEY) === 'on'; } catch (e) {}
+const inBookSet = () => !!bookScope && decks.speaking.searchScope === bookScope;
+const romOnFront = () => inBookSet() ? speakingBookRom : speakingShowRom;
+
 function toggleSpeakingRomanization() {
-  speakingShowRom = !speakingShowRom;
-  try { localStorage.setItem(SP_ROM_KEY, speakingShowRom ? 'on' : 'off'); } catch (e) {}
+  if (inBookSet()) speakingBookRom = !speakingBookRom; else speakingShowRom = !speakingShowRom;
+  try {
+    localStorage.setItem(SP_ROM_KEY, speakingShowRom ? 'on' : 'off');
+    localStorage.setItem(SP_BOOK_ROM_KEY, speakingBookRom ? 'on' : 'off');
+  } catch (e) {}
   applySpeakingDirection();
 }
 
@@ -6530,12 +6541,13 @@ function applySpeakingDirection() {
   // v0.36: romanization off = read the Thai on its own. The romanization moves to
   // the top of the back so you can check your reading after flipping.
   const rom = document.getElementById('phonetic-text-speaking');
-  if (rom && !speakingEnFirst && !speakingShowRom) back.insertBefore(rom, document.getElementById('sp-label-english'));
+  if (rom && !speakingEnFirst && !romOnFront()) back.insertBefore(rom, document.getElementById('sp-label-english'));
   if (usage) back.appendChild(usage);  // the usage note can give the answer away, so it always stays on the back
   const btn = document.getElementById('sp-direction-btn');
   if (btn) { btn.innerHTML = speakingEnFirst ? 'English &rarr; Thai' : 'Thai &rarr; English'; btn.classList.toggle('on', speakingEnFirst); }
   const romBtn = document.getElementById('sp-rom-btn');
-  if (romBtn) romBtn.classList.toggle('on', speakingShowRom);
+  if (romBtn) romBtn.classList.toggle('on', romOnFront());
+  romShownNow = romOnFront();
 }
 
 function toggleSpeakingDirection() {
@@ -7320,7 +7332,7 @@ function studySet(i) {
   if (!set) return;
   const cards = setCards(set);
   if (!cards.length) return;
-  startCardListSession(cards);
+  startCardListSession(cards, /^Book: /.test(set.name));
 }
 
 function deleteSet(i) {
@@ -7362,10 +7374,11 @@ function startPileSession() {
   startCardListSession(pile);
 }
 
-function startCardListSession(cards) {
+function startCardListSession(cards, isBook) {
   const deck = decks.speaking;
   // pile / set session: every card in the list, shuffled, known ones included
   deck.searchScope = cards.slice();
+  bookScope = isBook ? deck.searchScope : null;
   deck.filtered = shuffleArray(cards.slice());
   deck.currentIndex = 0;
   deck.isFlipped = false;
@@ -7724,6 +7737,7 @@ function renderCard(deckId) {
   if (sceneEl) sceneEl.style.visibility = 'visible';
   if (pronounceBtn && pronounceBtn.parentElement) pronounceBtn.parentElement.style.display = 'flex';
 
+  if (deckId === 'speaking' && romShownNow !== romOnFront()) applySpeakingDirection();
   deck.renderCard(item);
   fitCardText(sceneEl);
 
